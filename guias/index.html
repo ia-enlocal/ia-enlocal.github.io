@@ -98,7 +98,7 @@ const G=[
 const F=[['','Todas'],['pc','Ordenador'],['movil','Móvil'],['casa','Tablet y casa']],$=i=>document.getElementById(i);
 const pinta=k=>{$('fi').innerHTML=F.map(([v,t])=>`<button type="button" data-k="${v}" aria-pressed="${v===k}">${t} (${G.filter(g=>!v||g[0]===v).length})</button>`).join('');
 $('l').innerHTML=G.filter(g=>!k||g[0]===k).map(([,t,n,p,u,w,i,r])=>{const R=`https://www.instagram.com/reel/${r}/`;
-return `<li><a class="po" href="${r?R:u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../img/guias/${i}.webp" alt="" width="540" height="810" loading="lazy"></a><div class="ct"><h3>${t}</h3><p>${n}</p><div class="ac">${r?`<a class="co" href="${R}" target="_blank" rel="noopener">Comenta ${w}<span class="vh"> en el reel de Instagram</span></a>`:''}<a class="${r?'of':'co'}" href="${u}" target="_blank" rel="noopener">${p}</a></div></div></li>`}).join('')};
+return `<li><a class="po" href="${r?R:u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../img/guias/${i}.webp?v=2" alt="" width="540" height="810" loading="lazy"></a><div class="ct"><h3>${t}</h3><p>${n}</p><div class="ac">${r?`<a class="co" href="${R}" target="_blank" rel="noopener">Comenta ${w}<span class="vh"> en el reel de Instagram</span></a>`:''}<a class="${r?'of':'co'}" href="${u}" target="_blank" rel="noopener">${p}</a></div></div></li>`}).join('')};
 $('fi').onclick=e=>{const b=e.target.closest('button');if(b){pinta(b.dataset.k);$('fi').querySelector('[aria-pressed=true]').focus()}};pinta('');
 }</script>
 </body></html>
