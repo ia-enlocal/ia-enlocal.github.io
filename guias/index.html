@@ -37,15 +37,21 @@ a{color:inherit}:focus-visible{outline:3px solid var(--f);outline-offset:3px}
 .fi{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 10px}
 .fi button{min-height:46px;padding:8px 18px;border:2px solid var(--f);border-radius:12px;background:#fff;color:var(--f);font:600 16px Poppins,system-ui,sans-serif;cursor:pointer}
 .fi button[aria-pressed=true]{background:var(--f);color:#fff}
-#l{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-#l li{border-top:1px solid #1d0b0633;padding:18px 0;display:grid;gap:6px;align-content:start}
-#l p{font-size:15.5px;color:#5c3020}
-#l .p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
-#l a{font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration-color:var(--n);text-decoration-thickness:3px;text-underline-offset:5px}
-#l span{font-size:15px}#l b{background:#ffd9c2;padding:3px 9px;border-radius:7px;font-weight:600}
-.cur{background:var(--f);color:#fff;padding-block:clamp(40px,5vw,64px)}.cur p{margin-top:12px;max-width:58ch}
+#l{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px 26px}
+#l li{display:flex;flex-direction:column;gap:14px}
+.po{display:block;border-radius:18px;overflow:hidden;background:var(--f)}.po img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;transition:transform .25s}
+.po:hover img{transform:scale(1.04)}
+.ct{display:flex;flex-direction:column;gap:6px;flex:1}.ct p{font-size:15.5px;color:#5c3020}
+.ac{margin-top:auto;padding-top:8px;display:grid;gap:4px;justify-items:start}
+.co{display:flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:12px;background:var(--n);font-weight:600;font-size:15.5px;line-height:1.25;text-decoration:none}.co:hover{background:#ff9350}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.of{min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:15.5px;text-decoration-color:var(--n);text-decoration-thickness:3px;text-underline-offset:5px}
+.cur{background:var(--f);color:#fff;padding-block:clamp(40px,5vw,64px)}.cur p{margin-top:12px;max-width:58ch}.cur .av{margin-top:22px;background:var(--n);color:var(--f)}.cur .av:hover{background:#ff9350}
 footer{background:#120603;color:#fff;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:18px}footer a{min-height:44px;display:flex;align-items:center}
-@media(max-width:760px){.hero .w,#l{grid-template-columns:minmax(0,1fr)}.tx{padding-block:6px 14px}.hero .m{width:min(100%,340px);margin:auto}.red .bt{flex:1}}
+@media(max-width:1020px){#l{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.tx{padding-block:6px 8px}.hero .m{width:min(66%,250px);margin:auto}.red .bt{flex:1}
+#l{grid-template-columns:minmax(0,1fr);gap:26px}#l li{flex-direction:row;gap:16px}.po{flex:0 0 38%;align-self:start}.ct h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.po img{transition:none}}
 </style>
 </head>
 <body>
@@ -59,39 +65,40 @@ footer{background:#120603;color:#fff;font-size:15px}footer .w{display:flex;flex-
 <main>
 <section class="gu"><div class="w">
  <h2>Guías gratis</h2>
- <p>Cada enlace va a la página oficial; algunas están en inglés. ¿La prefieres por mensaje? Comenta la palabra en su reel de Instagram y te la mando.</p>
+ <p>Elige qué aparato tienes. Mira el reel, comenta la palabra y te mando la guía por mensaje, o ve directo a la página oficial (algunas están en inglés).</p>
  <div class="fi" id="fi" role="group" aria-label="Filtrar por aparato"></div>
  <ul id="l"></ul>
 </div></section>
-<section class="cur"><div class="w"><h2>Estoy preparando un curso</h2><p>Todo esto, paso a paso y con ayuda para instalarlo. Sígueme en Instagram y te aviso cuando abra.</p></div></section>
+<section class="cur"><div class="w"><h2>Estoy preparando un curso</h2><p>Todo esto, paso a paso y con ayuda para instalarlo. Sígueme en Instagram y te aviso cuando abra.</p><a class="bt av" href="https://www.instagram.com/ia.enlocal/">Seguir en Instagram</a></div></section>
 </main>
 <footer><div class="w"><a href="https://fa-cod3.github.io/privacitat-ia-enlocal/">Política de privacidad</a></div></footer>
 <script>{
-// [aparato, título, qué necesitas, programa, enlace oficial, palabra]
+// [aparato, título, qué necesitas, programa, enlace oficial, palabra, portada, reel de Instagram ('' = aún no publicado)]
 const G=[
-['pc','Tu primera IA local','Windows, Mac o Linux.','Ollama','https://ollama.com/download','CEREBRO'],
-['pc','Una IA en tu MacBook viejo','macOS Sonoma (14) o más nuevo.','Ollama para Mac','https://docs.ollama.com/macos','MACBOOK'],
-['pc','Programar con una IA local','Mejor con un PC potente.','Claude Code con Ollama','https://docs.ollama.com/integrations/claude-code','CÓDIGO'],
-['pc','Una IA dentro de un pendrive','Un pendrive y un ordenador.','llamafile','https://github.com/mozilla-ai/llamafile','PENDRIVE'],
-['pc','Un modelo gigante en tu PC','Con poca memoria va lento.','Strata','https://github.com/Niko1221/Strata','STRATA'],
-['pc','Un asistente de voz para tu PC','Windows 10 u 11.','Open Ultron','https://github.com/codeWithNitish01/OpenUltron','ULTRON'],
-['pc','Tus fotos en tu portátil viejo','Un ordenador encendido en casa.','Immich','https://github.com/immich-app/immich','FOTOS'],
-['pc','Prepárate para un día sin internet','4 GB de memoria; con IA, bastante más.','Project NOMAD','https://github.com/Crosstalk-Solutions/project-nomad','APAGÓN'],
-['movil','IA en el móvil, sin conexión','iPhone con iOS 17 o Android 12, o más nuevo.','AI Edge Gallery','https://github.com/google-ai-edge/gallery','MÓVIL'],
-['movil','Tu móvil viejo como cámara con IA','Un ordenador encendido en casa.','Frigate','https://docs.frigate.video','VIGILANTE'],
-['movil','Tu móvil viejo como panel del PC','Un móvil y tu ordenador.','PhoneBox','https://github.com/ersinkoc/phonebox','PANEL'],
-['movil','Tu móvil viejo como servidor','Un móvil Android.','Homedroid','https://github.com/sudiptacmd/homedroid/releases','SERVIDOR'],
-['movil','Un bot para tu WhatsApp','Una cuenta de desarrollador de Meta.','WhatsApp Business','https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started','BOT'],
-['casa','Tu iPad viejo, mando de la casa','iPad de 2017 o más nuevo y Home Assistant.','Modo quiosco','https://companion.home-assistant.io/docs/integrations/ios-kiosk-mode','IPAD'],
-['casa','Habla con tu iPad viejo','iPadOS 16.4 o más y Home Assistant.','Assist','https://www.home-assistant.io/voice_control/apple/','VOZ'],
-['casa','Tu tablet vieja, asistente de casa','Android 7 o más y Home Assistant.','Kiosk Satellite','https://kiosksatellite.com/download/','TABLET'],
-['casa','Una tablet con fotos para la abuela','Un ordenador encendido en casa.','Immich Kiosk','https://docs.immichkiosk.app','ABUELA'],
-['casa','Otra vida para tu Echo Dot','Lee antes qué modelos sirven.','Echo Dot Assist','https://github.com/Gamer92000/echo-dot-assist','ASISTENTE'],
-['casa','Una cámara que entiende lo que ve','Una cámara compatible y un ordenador.','Frigate','https://github.com/blakeblackshear/frigate','CÁMARA'],
-['pc','Quita tus fotos de internet','Solo para fotos tuyas.','Tus derechos, AEPD','https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-supresion-al-olvido','FOTOS']];
+['casa','Tu iPad viejo, mando de la casa','iPad de 2017 o más nuevo y Home Assistant.','Modo quiosco','https://companion.home-assistant.io/docs/integrations/ios-kiosk-mode','IPAD','ipad','DhYQ7fQhny7'],
+['pc','Tu primera IA local','Windows, Mac o Linux.','Ollama','https://ollama.com/download','CEREBRO','cerebro',''],
+['movil','IA en el móvil, sin conexión','iPhone con iOS 17 o Android 12, o más nuevo.','AI Edge Gallery','https://github.com/google-ai-edge/gallery','MÓVIL','movil','DhVowc-BVyv'],
+['pc','Una IA en tu MacBook viejo','macOS Sonoma (14) o más nuevo.','Ollama para Mac','https://docs.ollama.com/macos','MACBOOK','macbook','DhdahhyMI2J'],
+['casa','Tu tablet vieja, asistente de casa','Android 7 o más y Home Assistant.','Kiosk Satellite','https://kiosksatellite.com/download/','TABLET','tablet','DhOMhgFpEJR'],
+['casa','Una cámara que entiende lo que ve','Una cámara compatible y un ordenador.','Frigate','https://github.com/blakeblackshear/frigate','CÁMARA','camara','DhDqnPuTAYo'],
+['pc','Programar con una IA local','Mejor con un PC potente.','Claude Code con Ollama','https://docs.ollama.com/integrations/claude-code','CÓDIGO','codigo','DhXuqWRn-IT'],
+['casa','Habla con tu iPad viejo','iPadOS 16.4 o más y Home Assistant.','Assist','https://www.home-assistant.io/voice_control/apple/','VOZ','voz','DhcygOlCcNo'],
+['movil','Tu móvil viejo como servidor','Un móvil Android.','Homedroid','https://github.com/sudiptacmd/homedroid/releases','SERVIDOR','servidor','Dg4Mit2A8nx'],
+['pc','Una IA dentro de un pendrive','Un pendrive y un ordenador.','llamafile','https://github.com/mozilla-ai/llamafile','PENDRIVE','pendrive','DhGPYRSHRSi'],
+['pc','Tus fotos en tu portátil viejo','Un ordenador encendido en casa.','Immich','https://github.com/immich-app/immich','FOTOS','fotos','DhI0J7Ph610'],
+['pc','Un asistente de voz para tu PC','Windows 10 u 11.','Open Ultron','https://github.com/codeWithNitish01/OpenUltron','ULTRON','ultron','DhQwSL9BDq5'],
+['casa','Otra vida para tu Echo Dot','Lee antes qué modelos sirven.','Echo Dot Assist','https://github.com/Gamer92000/echo-dot-assist','ASISTENTE','asistente','Dg8BOBinbXV'],
+['movil','Tu móvil viejo como panel del PC','Un móvil y tu ordenador.','PhoneBox','https://github.com/ersinkoc/phonebox','PANEL','panel','DhLY8qcIP5s'],
+['pc','Un modelo gigante en tu PC','Con poca memoria va lento.','Strata','https://github.com/Niko1221/Strata','STRATA','strata','DhTVIKcBE4U'],
+['pc','Prepárate para un día sin internet','4 GB de memoria; con IA, bastante más.','Project NOMAD','https://github.com/Crosstalk-Solutions/project-nomad','APAGÓN','apagon',''],
+['movil','Tu móvil viejo como cámara con IA','Un ordenador encendido en casa.','Frigate','https://docs.frigate.video','VIGILANTE','vigilante',''],
+['movil','Un bot para tu WhatsApp','Una cuenta de desarrollador de Meta.','WhatsApp Business','https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started','BOT','bot',''],
+['casa','Una tablet con fotos para la abuela','Un ordenador encendido en casa.','Immich Kiosk','https://docs.immichkiosk.app','ABUELA','abuela',''],
+['pc','Quita tus fotos de internet','Solo para fotos tuyas.','Tus derechos, AEPD','https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-supresion-al-olvido','FOTOS','internet','']];
 const F=[['','Todas'],['pc','Ordenador'],['movil','Móvil'],['casa','Tablet y casa']],$=i=>document.getElementById(i);
 const pinta=k=>{$('fi').innerHTML=F.map(([v,t])=>`<button type="button" data-k="${v}" aria-pressed="${v===k}">${t} (${G.filter(g=>!v||g[0]===v).length})</button>`).join('');
-$('l').innerHTML=G.filter(g=>!k||g[0]===k).map(([,t,n,p,u,w])=>`<li><h3>${t}</h3><p>${n}</p><div class="p"><a href="${u}" target="_blank" rel="noopener">${p}</a><span>Comenta <b>${w}</b></span></div></li>`).join('')};
+$('l').innerHTML=G.filter(g=>!k||g[0]===k).map(([,t,n,p,u,w,i,r])=>{const R=`https://www.instagram.com/reel/${r}/`;
+return `<li><a class="po" href="${r?R:u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../img/guias/${i}.webp" alt="" width="540" height="810" loading="lazy"></a><div class="ct"><h3>${t}</h3><p>${n}</p><div class="ac">${r?`<a class="co" href="${R}" target="_blank" rel="noopener">Comenta ${w}<span class="vh"> en el reel de Instagram</span></a>`:''}<a class="${r?'of':'co'}" href="${u}" target="_blank" rel="noopener">${p}</a></div></div></li>`}).join('')};
 $('fi').onclick=e=>{const b=e.target.closest('button');if(b){pinta(b.dataset.k);$('fi').querySelector('[aria-pressed=true]').focus()}};pinta('');
 }</script>
 </body></html>
