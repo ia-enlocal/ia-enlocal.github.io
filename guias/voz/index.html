@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habla con tu iPad viejo: guía paso a paso | ia.enlocal</title>
+<meta name="description" content="Dile una frase y controla tu casa, sin tocar la pantalla."><meta name="theme-color" content="#ff7a2b">
+<link rel="canonical" href="https://ia-enlocal.github.io/guias/voz/"><meta property="og:url" content="https://ia-enlocal.github.io/guias/voz/">
+<meta property="og:title" content="Habla con tu iPad viejo"><meta property="og:description" content="Dile una frase y controla tu casa, sin tocar la pantalla.">
+<meta property="og:image" content="https://ia-enlocal.github.io/img/guias/voz.webp"><link rel="icon" href="../../perfil.jpg">
+<style>@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(../../fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(../../fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(../../fonts/poppins-800.woff2) format('woff2')}
+:root{color-scheme:light;--n:#ff7a2b;--f:#1d0b06;--s:#fff3ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--f);font:400 18px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,pre{margin:0}h1,h2{font-weight:800;line-height:1.12;text-wrap:balance}h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(25px,3.6vw,34px)}h3{font-size:20px;font-weight:600}
+a{color:inherit}:focus-visible{outline:3px solid var(--f);outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(5vw,18px);background:var(--n)}
+.yo{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;min-height:44px}.yo img{border-radius:50%}
+.seg{display:flex;align-items:center;min-height:44px;padding:6px 20px;border-radius:12px;background:var(--f);color:#fff;font-weight:600;text-decoration:none}
+.prog{position:sticky;top:64px;z-index:2;height:8px;background:#ffd9c2}.prog i{display:block;height:100%;width:0;background:var(--f);transition:width .3s}
+main{max-width:860px;margin:auto;padding:28px max(5vw,18px) 40px}
+.ini{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:start}.por{width:100%;height:auto;border-radius:18px;background:var(--f)}
+.ini>div{display:grid;gap:14px;justify-items:start}.d{font-size:19px}.nivel{padding:6px 14px;border-radius:10px;background:var(--s);font-weight:600;font-size:16px}.n3{background:#ffe0dc}
+.nec{font-size:20px;font-weight:600}.req{padding-left:22px}.req li{margin-bottom:4px}.aviso{padding:14px 16px;border-radius:14px;background:#ffe9b8;font-size:16.5px}
+button{font:600 17px Poppins,system-ui,sans-serif;cursor:pointer;color:var(--f)}
+.b1,.b2{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;font-weight:600;border-radius:14px}
+.b1{min-height:58px;padding:12px 30px;border:0;background:var(--n);font-size:19px}.b1:hover{background:#ff9350}
+.b2{min-height:50px;padding:9px 18px;border:2px solid var(--f);background:#fff;font-size:16.5px;line-height:1.25}.b2:hover{background:var(--s)}
+.paso{display:grid;gap:16px;padding-block:22px}.paso>*{justify-self:start;max-width:100%}.num{font-weight:600;color:#a63f0c}
+.enl{display:flex;flex-wrap:wrap;gap:12px}
+.cop{justify-self:stretch!important;display:grid;gap:10px;padding:16px;border-radius:16px;background:var(--f);color:#fff}.et{font-size:15.5px;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Consolas,Menlo,monospace;max-height:260px;overflow:auto}.cop .b2{justify-self:start;border-color:var(--n);background:var(--n)}
+details{justify-self:stretch!important;border-radius:14px;background:var(--s);padding:4px 16px}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}summary::before{content:"+";margin-right:10px;font-size:22px}details[open] summary::before{content:"–"}details p{padding-bottom:14px}
+.nav{display:flex;gap:12px;margin-top:8px;justify-self:stretch!important}.nav .b1{flex:1}.atras{padding:10px 20px;border:0;border-radius:14px;background:var(--s)}
+.fin{display:grid;gap:20px;padding-block:22px}.follow{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;padding:22px;border-radius:20px;background:var(--n)}.follow img{border-radius:50%}.follow .b1{grid-column:1/-1;background:var(--f);color:#fff}.follow .b1:hover{background:#4a1a0c}
+.otras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.otra{display:grid;gap:8px;align-content:start;text-decoration:none;font-weight:600;font-size:16px;line-height:1.3}.otra img{width:100%;height:auto;border-radius:14px;background:var(--f)}
+.tira{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:26px;padding:16px 18px;border-radius:16px;border:2px solid #ffd9c2;font-size:16px}.tira .b2{flex:none}
+footer{background:#120603;color:#fff;font-size:15px;padding:20px max(5vw,18px);display:grid;gap:6px}footer>a{min-height:44px;display:flex;align-items:center;justify-self:start}
+@media(max-width:700px){.ini{grid-template-columns:minmax(0,1fr);gap:18px}.por{width:46%;margin:auto}.ini .b1{width:100%}.enl .b2{flex:1 1 100%}.tira{flex-direction:column;align-items:stretch;text-align:center}.otras{gap:10px}.otra{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style></head>
+<body data-id="voz">
+<header class="bar"><a class="yo" href="../"><img src="../../perfil.jpg" alt="" width="40" height="40"><span>Todas las guías</span></a><a class="seg" href="https://www.instagram.com/ia.enlocal/" target="_blank" rel="noopener">Seguir<span class="vh"> a ia.enlocal en Instagram</span></a></header>
+<div class="prog" aria-hidden="true"><i></i></div>
+<main>
+<section class="ini" id="inicio"><img class="por" src="../../img/guias/voz.webp?v=2" alt="" width="540" height="810">
+<div><h1>Habla con tu iPad viejo</h1><p class="d">Dile una frase y controla tu casa, sin tocar la pantalla.</p><p class="nivel n2">Con calma · 4 pasos · Gratis</p>
+<h2 class="nec">Qué necesitas</h2><ul class="req"><li>iPadOS 16.4 o más nuevo</li><li>Home Assistant en casa con la app en el iPad</li></ul><p class="aviso"><strong>Antes de empezar:</strong> no está probado en todos los iPad. Es más lento que tocar la pantalla y a veces salta solo.</p>
+<button type="button" class="b1 empezar">Empezar</button></div></section>
+<div id="pasos"><section class="paso" id="paso1" tabindex="-1"><p class="num">Paso 1 de 4</p><h2>Ten Home Assistant en marcha</h2><p>Es el programa gratis que controla la casa. Tiene que estar encendido en un aparato de tu casa.</p><p>¿Ya lo tienes? Pasa al siguiente paso.</p><div class="enl"><a class="b2" href="https://www.home-assistant.io/installation/" target="_blank" rel="noopener">Instalar Home Assistant <span aria-hidden="true">↗</span></a></div><details><summary>No me sale</summary><p>En la página oficial, elige el aparato donde lo vas a poner y sigue sus pasos. Es la parte más larga: hazla con calma y vuelve aquí. Esta página recuerda por dónde ibas.</p></details><div class="nav"><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso2" tabindex="-1"><p class="num">Paso 2 de 4</p><h2>Prepara el asistente de voz</h2><p>Home Assistant tiene su propio asistente, Assist. Esta guía oficial explica cómo hacer que tu voz se quede en casa.</p><div class="enl"><a class="b2" href="https://www.home-assistant.io/voice_control/voice_remote_local_assistant/" target="_blank" rel="noopener">Voz local, guía oficial <span aria-hidden="true">↗</span></a></div><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso3" tabindex="-1"><p class="num">Paso 3 de 4</p><h2>Crea el atajo</h2><p>En el iPad abre la app Atajos y crea uno nuevo. Busca «Home Assistant», elige «Assist in app» y pulsa OK.</p><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso4" tabindex="-1"><p class="num">Paso 4 de 4</p><h2>Actívalo con tu voz</h2><p>Abre Ajustes, Accesibilidad, Control por voz, y actívalo.</p><p>Crea un comando nuevo, escribe tu frase, por ejemplo «oye, casa», y elige el atajo que has creado.</p><details><summary>No me sale</summary><p>Elige una frase que no digas nunca hablando normal. Así no salta sola.</p></details><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">¡Hecho! Terminar</button></div></section></div>
+<section class="fin" id="fin" tabindex="-1"><h2>¡Lo has conseguido!</h2><p>Di tu frase y pide algo: «enciende la luz del salón».</p>
+<div class="follow"><img src="../../perfil.jpg" alt="" width="84" height="84"><div><h3>¿Te ha servido?</h3><p>Sígueme en Instagram: enseño a usar la IA gratis en los aparatos que ya tienes.</p></div><a class="b1" href="https://www.instagram.com/ia.enlocal/" target="_blank" rel="noopener">Seguir a @ia.enlocal</a></div>
+<div class="enl"><button type="button" class="b2 compartir">Enviar a un amigo</button><a class="b2" href="https://www.instagram.com/reel/DhcygOlCcNo/" target="_blank" rel="noopener">Ver el reel <span aria-hidden="true">↗</span></a><button type="button" class="b2 otravez">Repetir la guía</button></div>
+<h3 class="mas">Sigue con otra</h3><div class="otras"><a class="otra" href="../asistente/"><img src="../../img/guias/asistente.webp?v=2" alt="" width="540" height="810" loading="lazy"><span>Otra vida para tu Echo Dot</span></a><a class="otra" href="../abuela/"><img src="../../img/guias/abuela.webp?v=2" alt="" width="540" height="810" loading="lazy"><span>Una tablet con fotos para la abuela</span></a><a class="otra" href="../ipad/"><img src="../../img/guias/ipad.webp?v=2" alt="" width="540" height="810" loading="lazy"><span>Tu iPad viejo, mando de la casa</span></a></div></section>
+<aside class="tira"><p>¿Te has atascado? Sígueme y escríbeme por Instagram en qué paso estás.</p><a class="b2" href="https://www.instagram.com/ia.enlocal/" target="_blank" rel="noopener">Seguir y preguntar</a></aside>
+</main>
+<footer><p>Pasos sacados de la <a href="https://www.home-assistant.io/voice_control/apple/" target="_blank" rel="noopener">guía oficial</a>, consultada el 28/12/2026. Descarga siempre desde los enlaces oficiales. ia.enlocal no tiene relación con estas marcas.</p><a href="https://fa-cod3.github.io/privacitat-ia-enlocal/">Política de privacidad</a></footer>
+<p id="voz" class="vh" role="status"></p>
+<script>{const D=document,$=s=>D.querySelector(s),P=[...D.querySelectorAll('.paso')],N=P.length,K='guia-'+D.body.dataset.id,di=t=>{$('#voz').textContent=t};
+// 0 = portada, 1..N = pasos, N+1 = final. Sin JavaScript se ven todos los pasos seguidos.
+let v=0;try{v=Math.min(N,+localStorage.getItem(K)||0)}catch{}
+const pon=(x,foco)=>{v=x;try{localStorage.setItem(K,x>N?0:x)}catch{}
+$('#inicio').hidden=x>0;P.forEach((p,i)=>p.hidden=i+1!==x);$('#fin').hidden=x<=N;$('.tira').hidden=x===0||x>N;$('.prog i').style.width=Math.min(100,x/(N+1)*100+(x>N?100:0))+'%';
+if(foco){scrollTo(0,0);(x>N?$('#fin'):x?P[x-1]:$('.empezar')).focus({preventScroll:true})}};
+$('.empezar').onclick=()=>pon(1,1);$('.otravez').onclick=()=>pon(0,1);
+P.forEach((p,i)=>{p.querySelector('.sig').onclick=()=>pon(i+2,1);const a=p.querySelector('.atras');if(a)a.onclick=()=>pon(i,1)});
+D.querySelectorAll('.copiar').forEach(b=>b.onclick=async()=>{const e=b.previousElementSibling;try{await navigator.clipboard.writeText(e.textContent);b.textContent='Copiado';di('Copiado')}catch{const r=D.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: cópialo'}setTimeout(()=>b.textContent='Copiar',2500)});
+$('.compartir').onclick=async e=>{const u=location.href.split('#')[0],b=e.currentTarget;try{if(navigator.share)await navigator.share({title:D.title,url:u});else{await navigator.clipboard.writeText(u);b.textContent='Enlace copiado';di('Enlace copiado')}}catch{}};
+pon(v)}
+</script></body></html>

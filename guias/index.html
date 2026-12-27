@@ -61,13 +61,13 @@ footer{background:#120603;color:#fff;font-size:15px}footer .w{display:flex;flex-
  <a class="yo" href="../" style="text-decoration:none"><img src="../perfil.jpg" alt="Foto de perfil de ia.enlocal" width="48" height="48">ia.enlocal</a>
  <div class="tx"><h1>IA gratis en los aparatos que ya tienes</h1>
   <p>Ideas y programas gratis para tu ordenador, tu móvil o esa tablet vieja del cajón.</p>
-  <div class="red"><a class="bt" rel="me" href="https://www.instagram.com/ia.enlocal/">Instagram</a><a class="bt" rel="me" href="https://www.youtube.com/@ia.enlocal">YouTube</a></div></div>
+  <div class="red"><a class="bt" href="#guias">Ver las guías</a><a class="bt" rel="me" href="https://www.instagram.com/ia.enlocal/">Seguir en Instagram</a></div></div>
  <div class="m"><img src="../img/casa.webp" alt="Un muñeco de cubos con barba sostiene una tablet con botones de luz, música y tele" width="900" height="900"></div>
 </div></header>
 <main>
-<section class="gu"><div class="w">
+<section class="gu" id="guias"><div class="w">
  <h2>Guías gratis</h2>
- <p>Elige qué aparato tienes. Mira el reel, comenta la palabra y te mando la guía por mensaje, o ve directo a la página oficial (algunas están en inglés).</p>
+ <p>Elige qué aparato tienes y pulsa «Empezar». Te guío paso a paso, con botones.</p>
  <div class="fi" id="fi" role="group" aria-label="Filtrar por aparato"></div>
  <ul id="l"></ul>
 </div></section>
@@ -98,8 +98,7 @@ const G=[
 ['pc','Quita tus fotos de internet','Solo para fotos tuyas.','Tus derechos, AEPD','https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-supresion-al-olvido','FOTOS','internet','']];
 const F=[['','Todas'],['pc','Ordenador'],['movil','Móvil'],['casa','Tablet y casa']],$=i=>document.getElementById(i);
 const pinta=k=>{$('fi').innerHTML=F.map(([v,t])=>`<button type="button" data-k="${v}" aria-pressed="${v===k}">${t} (${G.filter(g=>!v||g[0]===v).length})</button>`).join('');
-$('l').innerHTML=G.filter(g=>!k||g[0]===k).map(([,t,n,p,u,w,i,r])=>{const R=`https://www.instagram.com/reel/${r}/`;
-return `<li><a class="po" href="${r?R:u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../img/guias/${i}.webp?v=2" alt="" width="540" height="810" loading="lazy"></a><div class="ct"><h3>${t}</h3><p>${n}</p><div class="ac">${r?`<a class="co" href="${R}" target="_blank" rel="noopener">Comenta ${w}<span class="vh"> en el reel de Instagram</span></a>`:''}<a class="${r?'of':'co'}" href="${u}" target="_blank" rel="noopener">${p}</a></div></div></li>`}).join('')};
+$('l').innerHTML=G.filter(g=>!k||g[0]===k).map(([,t,n,,,,i])=>`<li><a class="po" href="${i}/" tabindex="-1" aria-hidden="true"><img src="../img/guias/${i}.webp?v=2" alt="" width="540" height="810" loading="lazy"></a><div class="ct"><h3>${t}</h3><p>${n}</p><div class="ac"><a class="co" href="${i}/">Empezar<span class="vh">: ${t}</span></a></div></div></li>`).join('')};
 $('fi').onclick=e=>{const b=e.target.closest('button');if(b){pinta(b.dataset.k);$('fi').querySelector('[aria-pressed=true]').focus()}};pinta('');
 }</script>
 </body></html>
