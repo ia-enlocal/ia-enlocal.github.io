@@ -1,6 +1,7 @@
 # Genera una pàgina per guia a guias/<id>/index.html. Ús: python eines/genera_guias.py
 # Afegir una guia = afegir-la a eines/guias_datos.py i a l'array G de guias/index.html, i tornar a generar.
-import html, json, pathlib, sys
+import html, pathlib, re, sys
+from PIL import Image
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from guias_datos import GUIAS
 A = pathlib.Path(__file__).resolve().parent.parent
@@ -10,19 +11,30 @@ NIVEL = {1: "Fácil", 2: "Con calma", 3: "Difícil"}
 CSS = (pathlib.Path(__file__).parent / "guia.css").read_text(encoding="utf-8")
 JS = (pathlib.Path(__file__).parent / "guia.js").read_text(encoding="utf-8")
 
-def paso(i, n, p):
-    t, x, enlaces, copia, ayuda = p["t"], p["x"], p.get("a", []), p.get("c", []), p.get("h")
-    s = f'<section class="paso" id="paso{i}" tabindex="-1"><p class="num">Paso {i} de {n}</p><h2>{E(t)}</h2>'
-    s += "".join(f"<p>{E(l)}</p>" for l in x.split("\n"))
-    if copia:
-        s += "".join(f'<div class="cop"><p class="et">{E(l)}</p><pre tabindex="0">{E(c)}</pre><button type="button" class="b2 copiar">Copiar</button></div>' for l, c in copia)
-    if enlaces:
-        s += '<div class="enl">' + "".join(f'<a class="b2" href="{E(u)}" target="_blank" rel="noopener">{E(l)} <span aria-hidden="true">↗</span></a>' for l, u in enlaces) + "</div>"
-    if ayuda:
-        s += f'<details><summary>No me sale</summary><p>{E(ayuda)}</p></details>'
-    fin = "¡Hecho! Terminar" if i == n else "Hecho, siguiente"
-    s += '<div class="nav">' + ('<button type="button" class="atras">Atrás</button>' if i > 1 else "") + f'<button type="button" class="b1 sig">{fin}</button></div></section>'
+def B(t):  # **negreta**
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", E(t))
+def img(n, peu):
+    w, h = Image.open(A / "img" / "pasos" / f"{n}.webp").size
+    return f'<figure><button type="button" class="amp" aria-label="Ampliar imagen: {E(peu)}"><img src="../../img/pasos/{n}.webp" alt="{E(peu)}" width="{w}" height="{h}" loading="lazy"></button><figcaption>{E(peu)}</figcaption></figure>'
+def cuerpo(p):
+    s = "".join(f"<p>{B(l)}</p>" for l in p["x"].split("\n")) if p.get("x") else ""
+    if p.get("r"): s += '<p class="ruta"><span class="vh">Ruta: </span>' + '<i aria-hidden="true">›</i>'.join(f"<span>{E(q)}</span>" for q in p["r"]) + "</p>"
+    if p.get("l"): s += "<ol>" + "".join(f"<li>{B(q)}</li>" for q in p["l"]) + "</ol>"
+    s += "".join(f'<div class="cop"><p class="et">{E(l)}</p><pre tabindex="0">{E(c)}</pre><button type="button" class="b2 copiar">Copiar</button></div>' for l, c in p.get("c", []))
+    if p.get("op"): s += '<div class="ops">' + "".join(f'<details class="op"><summary>{E(t)}</summary><div>{cuerpo(q)}</div></details>' for t, q in p["op"]) + "</div>"
+    for t, f in p.get("d", []): s += f'<div class="dib"><p>{E(t)}</p><ul>' + "".join(f'<li{" class=si" if q.endswith("*") else ""}>{E(q.rstrip("*"))}</li>' for q in f) + "</ul></div>"
+    if p.get("v"): s += f'<figure class="ven"><figcaption>{E(p["v"][0])}</figcaption><pre tabindex="0">{E(p["v"][1])}</pre></figure>'
+    s += "".join(img(*q) for q in p.get("i", []))
+    if p.get("a"): s += '<div class="enl">' + "".join(f'<a class="b2" href="{E(u)}" target="_blank" rel="noopener">{E(l)} <span aria-hidden="true">↗</span></a>' for l, u in p["a"]) + "</div>"
+    if p.get("ok"): s += f'<p class="ok"><b>Va bien si</b> {B(p["ok"])}</p>'
+    h = p.get("h")
+    if h: s += '<details class="ay"><summary>No me sale</summary><div>' + (f"<p>{B(h)}</p>" if isinstance(h, str) else "".join(f"<h3>{E(q)}</h3><p>{B(r)}</p>" for q, r in h)) + "</div></details>"
     return s
+def paso(i, n, p):
+    s = f'<section class="paso" id="paso{i}" tabindex="-1"><p class="num">Paso {i} de {n}</p><h2>{E(p["t"])}</h2>'
+    if p.get("salta"): s += f'<button type="button" class="b2 salta" data-n="{p["salta"][0]}">{E(p["salta"][1])}: saltar <span aria-hidden="true">→</span></button>'
+    fin = "¡Hecho! Terminar" if i == n else "Hecho, siguiente"
+    return s + cuerpo(p) + '<div class="nav">' + ('<button type="button" class="atras">Atrás</button>' if i > 1 else "") + f'<button type="button" class="b1 sig">{fin}</button></div></section>'
 
 def tarjeta(g):
     return f'<a class="otra" href="../{g["id"]}/"><img src="../../img/guias/{g["id"]}.webp?v=2" alt="" width="540" height="810" loading="lazy"><span>{E(g["t"])}</span></a>'
@@ -56,7 +68,8 @@ for k, g in enumerate(GUIAS):
 <h3 class="mas">Sigue con otra</h3><div class="otras">{"".join(map(tarjeta, otras))}</div></section>
 <aside class="tira"><p>¿Te has atascado? Sígueme y escríbeme por Instagram en qué paso estás.</p><a class="b2" href="{IG}" target="_blank" rel="noopener">Seguir y preguntar</a></aside>
 </main>
-<footer><p>Pasos sacados de la <a href="{E(g["of"])}" target="_blank" rel="noopener">guía oficial</a>, consultada el {g.get("fecha", "28/12/2026")}. Descarga siempre desde los enlaces oficiales. ia.enlocal no tiene relación con estas marcas.</p><a href="https://fa-cod3.github.io/privacitat-ia-enlocal/">Política de privacidad</a></footer>
+<dialog id="lupa"><button type="button" class="b1 tanca">Cerrar</button><div><img alt=""></div></dialog>
+<footer><p>Las capturas son de las páginas y demostraciones oficiales, del 28/12/2026; los recuadros con filas son dibujos. Los menús pueden cambiar. Pasos sacados de la <a href="{E(g["of"])}" target="_blank" rel="noopener">guía oficial</a>, consultada el {g.get("fecha", "28/12/2026")}. Descarga siempre desde los enlaces oficiales. ia.enlocal no tiene relación con estas marcas.</p><a href="https://fa-cod3.github.io/privacitat-ia-enlocal/">Política de privacidad</a></footer>
 <p id="voz" class="vh" role="status"></p>
 <script>{JS}</script></body></html>'''
     d = A / "guias" / g["id"]; d.mkdir(parents=True, exist_ok=True)
