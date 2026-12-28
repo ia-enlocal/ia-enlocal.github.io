@@ -96,6 +96,7 @@ const G=[
 ['movil','Tu móvil viejo como cámara con IA','Un ordenador encendido en casa.','Frigate','https://docs.frigate.video','VIGILANTE','vigilante',''],
 ['movil','Un bot para tu WhatsApp','Una cuenta de desarrollador de Meta.','WhatsApp Business','https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started','BOT','bot',''],
 ['casa','Una tablet con fotos para la abuela','Un ordenador encendido en casa.','Immich Kiosk','https://docs.immichkiosk.app','ABUELA','abuela',''],
+['pc','De un bloque feo a una escena de cine','Blender 5, gratis, y una IA que escriba código.','Blender','https://www.blender.org/download/','KRAKEN','kraken',''],
 ['pc','Quita tus fotos de internet','Solo para fotos tuyas.','Tus derechos, AEPD','https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-supresion-al-olvido','FOTOS','internet','']];
 const F=[['','Todas'],['pc','Ordenador'],['movil','Móvil'],['casa','Tablet y casa']],$=i=>document.getElementById(i);
 const pinta=k=>{$('fi').innerHTML=F.map(([v,t])=>`<button type="button" data-k="${v}" aria-pressed="${v===k}">${t} (${G.filter(g=>!v||g[0]===v).length})</button>`).join('');

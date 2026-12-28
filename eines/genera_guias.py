@@ -69,7 +69,7 @@ for k, g in enumerate(GUIAS):
 <aside class="tira"><p>¿Te has atascado? Sígueme y escríbeme por Instagram en qué paso estás.</p><a class="b2" href="{IG}" target="_blank" rel="noopener">Seguir y preguntar</a></aside>
 </main>
 <dialog id="lupa"><button type="button" class="b1 tanca">Cerrar</button><div><img alt=""></div></dialog>
-<footer><p>Las capturas son de las páginas y demostraciones oficiales, del 28/12/2026; los recuadros con filas son dibujos. Los menús pueden cambiar. Pasos sacados de la <a href="{E(g["of"])}" target="_blank" rel="noopener">guía oficial</a>, consultada el {g.get("fecha", "28/12/2026")}. Descarga siempre desde los enlaces oficiales. ia.enlocal no tiene relación con estas marcas.</p><a href="https://fa-cod3.github.io/privacitat-ia-enlocal/">Política de privacidad</a></footer>
+<footer><p>{E(g.get("pie", "Las capturas son de las páginas y demostraciones oficiales, del 28/12/2026; los recuadros con filas son dibujos."))} Los menús pueden cambiar. {E(g.get("origen", "Pasos sacados de la"))} <a href="{E(g["of"])}" target="_blank" rel="noopener">guía oficial</a>, consultada el {g.get("fecha", "28/12/2026")}. Descarga siempre desde los enlaces oficiales. ia.enlocal no tiene relación con estas marcas.</p><a href="https://fa-cod3.github.io/privacitat-ia-enlocal/">Política de privacidad</a></footer>
 <p id="voz" class="vh" role="status"></p>
 <script>{JS}</script></body></html>'''
     d = A / "guias" / g["id"]; d.mkdir(parents=True, exist_ok=True)

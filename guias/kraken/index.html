@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De un bloque feo a una escena de cine: guía paso a paso | ia.enlocal</title>
+<meta name="description" content="Los diez prompts del reel, uno por uno, para hacer tu tormenta en Blender."><meta name="theme-color" content="#ff7a2b">
+<link rel="canonical" href="https://ia-enlocal.github.io/guias/kraken/"><meta property="og:url" content="https://ia-enlocal.github.io/guias/kraken/">
+<meta property="og:title" content="De un bloque feo a una escena de cine"><meta property="og:description" content="Los diez prompts del reel, uno por uno, para hacer tu tormenta en Blender.">
+<meta property="og:image" content="https://ia-enlocal.github.io/img/guias/kraken.webp"><link rel="icon" href="../../perfil.jpg">
+<style>@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(../../fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(../../fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(../../fonts/poppins-800.woff2) format('woff2')}
+:root{color-scheme:light;--n:#ff7a2b;--f:#1d0b06;--s:#fff3ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--f);font:400 18px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,pre{margin:0}h1,h2{font-weight:800;line-height:1.12;text-wrap:balance}h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(25px,3.6vw,34px)}h3{font-size:20px;font-weight:600}
+a{color:inherit}:focus-visible{outline:3px solid var(--f);outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(5vw,18px);background:var(--n)}
+.yo{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;min-height:44px}.yo img{border-radius:50%}
+.seg{display:flex;align-items:center;min-height:44px;padding:6px 20px;border-radius:12px;background:var(--f);color:#fff;font-weight:600;text-decoration:none}
+.prog{position:sticky;top:64px;z-index:2;height:8px;background:#ffd9c2}.prog i{display:block;height:100%;width:0;background:var(--f);transition:width .3s}
+main{max-width:860px;margin:auto;padding:28px max(5vw,18px) 40px}
+.ini{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:start}.por{width:100%;height:auto;border-radius:18px;background:var(--f)}
+.ini>div{display:grid;gap:14px;justify-items:start}.d{font-size:19px}.nivel{padding:6px 14px;border-radius:10px;background:var(--s);font-weight:600;font-size:16px}.n3{background:#ffe0dc}
+.nec{font-size:20px;font-weight:600}.req{padding-left:22px}.req li{margin-bottom:4px}.aviso{padding:14px 16px;border-radius:14px;background:#ffe9b8;font-size:16.5px}
+button{font:600 17px Poppins,system-ui,sans-serif;cursor:pointer;color:var(--f)}
+.b1,.b2{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;font-weight:600;border-radius:14px}
+.b1{min-height:58px;padding:12px 30px;border:0;background:var(--n);font-size:19px}.b1:hover{background:#ff9350}
+.b2{min-height:50px;padding:9px 18px;border:2px solid var(--f);background:#fff;font-size:16.5px;line-height:1.25}.b2:hover{background:var(--s)}
+.paso{display:grid;gap:16px;padding-block:22px}.paso>*{justify-self:start;max-width:100%}.num{font-weight:600;color:#a63f0c}
+.enl{display:flex;flex-wrap:wrap;gap:12px}
+.cop{justify-self:stretch!important;display:grid;gap:10px;padding:16px;border-radius:16px;background:var(--f);color:#fff}.et{font-size:15.5px;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Consolas,Menlo,monospace;max-height:260px;overflow:auto}.cop .b2{justify-self:start;border-color:var(--n);background:var(--n)}
+ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px;justify-self:stretch!important}ol li{counter-increment:n;position:relative;padding-left:44px;min-height:32px}ol li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#ffd9c2;font-weight:600;font-size:16px;line-height:32px;text-align:center}
+.ruta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ruta span:not(.vh){padding:6px 13px;border-radius:10px;background:var(--f);color:#fff;font-weight:600;font-size:16px}.ruta i{font-style:normal;font-weight:800;color:#a63f0c;font-size:22px}
+figure{margin:0;display:grid;gap:8px;justify-self:stretch!important}figcaption{font-size:15.5px;color:#5c3a2e}.amp{padding:0;border:2px solid #ead5c8;border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in}.amp img{display:block;width:100%;height:auto}
+.ven pre{padding:16px;border-radius:14px;background:#111;color:#e9e9e9;font-size:14px}
+.dib{justify-self:stretch!important;max-width:460px!important;border:2px solid var(--f);border-radius:18px;overflow:hidden}.dib p{padding:9px 16px;background:var(--f);color:#fff;font-weight:600;font-size:15.5px}.dib ul{padding:0;list-style:none}.dib li{padding:11px 16px;border-top:1px solid #ead5c8;font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}.dib .si{background:#ffe1cd;font-weight:600;box-shadow:inset 6px 0 var(--n)}
+.ok{justify-self:stretch!important;padding:13px 16px;border-radius:14px;background:#dff3df;color:#0d3312}
+details{justify-self:stretch!important;border-radius:14px;background:var(--s)}summary{min-height:52px;padding:8px 16px;display:flex;align-items:center;cursor:pointer;font-weight:600}summary::-webkit-details-marker{display:none}summary::before{content:"+";margin-right:10px;font-size:22px}details[open]>summary::before{content:"–"}details>div{display:grid;gap:14px;padding:4px 16px 18px}details>div>*{justify-self:start;max-width:100%}.ay h3{font-size:17px}.ay p+h3{margin-top:4px}
+.ops{display:grid;gap:12px;justify-self:stretch!important}.op{border:2px solid var(--n);background:#fff}.op>summary{min-height:58px;font-size:18px}
+#lupa{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;background:#1d0b06}#lupa[open]{display:grid;grid-template-rows:auto 1fr}#lupa div{overflow:auto;display:grid;place-items:center start}#lupa img{width:max(100%,900px);height:auto;margin:auto}.tanca{margin:10px;justify-self:end}
+.nav{display:flex;gap:12px;margin-top:8px;justify-self:stretch!important}.nav .b1{flex:1}.atras{padding:10px 20px;border:0;border-radius:14px;background:var(--s)}
+.fin{display:grid;gap:20px;padding-block:22px}.follow{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;padding:22px;border-radius:20px;background:var(--n)}.follow img{border-radius:50%}.follow .b1{grid-column:1/-1;background:var(--f);color:#fff}.follow .b1:hover{background:#4a1a0c}
+.otras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.otra{display:grid;gap:8px;align-content:start;text-decoration:none;font-weight:600;font-size:16px;line-height:1.3}.otra img{width:100%;height:auto;border-radius:14px;background:var(--f)}
+.tira{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:26px;padding:16px 18px;border-radius:16px;border:2px solid #ffd9c2;font-size:16px}.tira .b2{flex:none}
+footer{background:#120603;color:#fff;font-size:15px;padding:20px max(5vw,18px);display:grid;gap:6px}footer>a{min-height:44px;display:flex;align-items:center;justify-self:start}
+@media(max-width:700px){.ini{grid-template-columns:minmax(0,1fr);gap:18px}.por{width:46%;margin:auto}.ini .b1{width:100%}.enl .b2{flex:1 1 100%}.tira{flex-direction:column;align-items:stretch;text-align:center}.otras{gap:10px}.otra{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style></head>
+<body data-id="kraken">
+<header class="bar"><a class="yo" href="../"><img src="../../perfil.jpg" alt="" width="40" height="40"><span>Todas las guías</span></a><a class="seg" href="https://www.instagram.com/ia.enlocal/" target="_blank" rel="noopener">Seguir<span class="vh"> a ia.enlocal en Instagram</span></a></header>
+<div class="prog" aria-hidden="true"><i></i></div>
+<main>
+<section class="ini" id="inicio"><img class="por" src="../../img/guias/kraken.webp?v=2" alt="" width="540" height="810">
+<div><h1>De un bloque feo a una escena de cine</h1><p class="d">Los diez prompts del reel, uno por uno, para hacer tu tormenta en Blender.</p><p class="nivel n3">Difícil · 16 pasos · Gratis</p>
+<h2 class="nec">Qué necesitas</h2><ul class="req"><li>Un ordenador con Windows, Linux o un Mac con chip Apple</li><li>Mejor con tarjeta gráfica: sin ella funciona, pero mucho más lento</li><li>Una IA que escriba código, la que ya uses</li><li>Una tarde con calma</li></ul><p class="aviso"><strong>Antes de empezar:</strong> Aquí haces una escena animada, no un juego. Tu IA puede darte un resultado distinto al mío: por eso en cada paso tienes también mi código, probado en Blender 5.3.</p>
+<button type="button" class="b1 empezar">Empezar</button></div></section>
+<div id="pasos"><section class="paso" id="paso1" tabindex="-1"><p class="num">Paso 1 de 16</p><h2>Instala Blender</h2><button type="button" class="b2 salta" data-n="1">Ya tengo Blender 5: saltar <span aria-hidden="true">→</span></button><p>Es el programa gratis donde ocurre todo.</p><ol><li>Pulsa el botón de abajo y descarga la versión de tu ordenador.</li><li>Abre el archivo y acepta los pasos.</li><li>Abre Blender. Haz clic fuera del cuadro de bienvenida para cerrarlo.</li></ol><div class="enl"><a class="b2" href="https://www.blender.org/download/" target="_blank" rel="noopener">Descargar Blender <span aria-hidden="true">↗</span></a></div><p class="ok"><b>Va bien si</b> ves un cubo gris en el centro.</p><details class="ay"><summary>No me sale</summary><div><h3>Tengo una versión antigua</h3><p>Mi código es para Blender 5. En la versión 4 da errores en el último paso.</p><h3>No se abre</h3><p>Actualiza los controladores de tu tarjeta gráfica. Un ordenador muy viejo puede no servir.</p></div></details><div class="nav"><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso2" tabindex="-1"><p class="num">Paso 2 de 16</p><h2>Abre el editor de código</h2><ol><li>Arriba, pulsa la pestaña <b>Scripting</b>. Está al final de la fila.</li><li>En el panel grande del centro, pulsa <b>New</b> (Nuevo).</li><li>Aquí pegarás el código. Para ejecutarlo, pulsa el <b>triángulo</b> de arriba, o <b>Alt + P</b> con el ratón sobre el texto.</li></ol><div class="dib"><p>Barra de arriba</p><ul><li>Layout</li><li>Modeling</li><li>…</li><li class=si>Scripting</li></ul></div><div class="enl"><a class="b2" href="https://docs.blender.org/manual/en/latest/editors/text_editor.html" target="_blank" rel="noopener">Ayuda oficial del editor <span aria-hidden="true">↗</span></a></div><p class="ok"><b>Va bien si</b> ves una hoja en blanco con el número 1 a la izquierda.</p><details class="ay"><summary>No me sale</summary><div><h3>No veo Scripting</h3><p>Pon el ratón sobre la fila de pestañas y gira la rueda. Si sigue sin salir, haz la ventana más ancha.</p><h3>¿Dónde salen los errores?</h3><p>En el menú Window, Toggle System Console (solo en Windows). Copia la última línea y pégasela a tu IA.</p></div></details><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso3" tabindex="-1"><p class="num">Paso 3 de 16</p><h2>Prepara a tu IA</h2><p>Abre tu IA en un chat nuevo y pega esto primero. Así te da el código por partes y sin inventar archivos.</p><div class="cop"><p class="et">Mensaje inicial</p><pre tabindex="0">Eres experto en Blender 5 y en Python (bpy). Vamos a construir una escena paso a paso, una técnica cada vez.
+Reglas:
+- Dame un solo bloque de código por paso, para pegarlo debajo del anterior.
+- La primera parte borra la escena, para poder pulsar Play muchas veces.
+- No uses archivos, texturas ni add-ons de internet: todo con código.
+- Dime en una frase qué cambia y qué número puedo tocar.
+- Si te pego un error, corrige solo esa parte.
+Mi escena: un barco de pesca en una tormenta, con un faro detrás. Vídeo vertical de 1080 x 1920.
+Cuando lo entiendas, di «listo» y espera.</pre><button type="button" class="b2 copiar">Copiar</button></div><p class="ok"><b>Va bien si</b> te contesta «listo».</p><details class="ay"><summary>No me sale</summary><div><p>Si empieza a darte código, dile: «espera, te pido yo cada paso».</p></div></details><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso4" tabindex="-1"><p class="num">Paso 4 de 16</p><h2>La versión fea</h2><p>Tu punto de partida. Es feo a propósito: así verás lo que cambia cada técnica.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Paso 0: la versión fea. Borra la escena y pon el barco, la cabina y el faro como cajas de colores lisos, sobre un suelo azul plano. Añade un sol y una cámara vertical, baja, a unos 17 metros.</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo en el editor vacío y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 1</p><pre tabindex="0"># ===== 1. La versión fea =====
+import bpy, math, random
+from mathutils import Vector
+random.seed(7)
+
+# Borra la escena y empieza de cero cada vez que pulsas Play
+for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+for grupo in (bpy.data.meshes, bpy.data.materials, bpy.data.lights, bpy.data.cameras, bpy.data.curves):
+    for d in list(grupo): grupo.remove(d)
+escena = bpy.context.scene
+mundo = bpy.data.worlds.new(&quot;Mundo&quot;); escena.world = mundo; mundo.use_nodes = True
+fondo = next(n for n in mundo.node_tree.nodes if n.type == &quot;BACKGROUND&quot;)
+fondo.inputs[0].default_value = (0.25, 0.55, 0.95, 1)
+
+def principal(m): return next(n for n in m.node_tree.nodes if n.type == &quot;BSDF_PRINCIPLED&quot;)
+def material(nombre, color, rugoso=0.7, metal=0.0, brillo=0.0):
+    m = bpy.data.materials.new(nombre); m.use_nodes = True; b = principal(m)
+    b.inputs[&quot;Base Color&quot;].default_value = (*color, 1)
+    b.inputs[&quot;Roughness&quot;].default_value = rugoso
+    b.inputs[&quot;Metallic&quot;].default_value = metal
+    b.inputs[&quot;Emission Color&quot;].default_value = (*color, 1)
+    b.inputs[&quot;Emission Strength&quot;].default_value = brillo
+    return m
+def malla(nombre, vertices, caras, mat, padre=None, suave=False):
+    m = bpy.data.meshes.new(nombre); m.from_pydata(vertices, [], caras); m.materials.append(mat)
+    if suave: m.shade_smooth()
+    o = bpy.data.objects.new(nombre, m); escena.collection.objects.link(o); o.parent = padre
+    return o
+def caja(nombre, lugar, tam, mat, padre=None):
+    v = [(a*tam[0]/2, b*tam[1]/2, c*tam[2]/2) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
+    o = malla(nombre, v, [(0,1,3,2), (4,6,7,5), (0,4,5,1), (2,3,7,6), (0,2,6,4), (1,5,7,3)], mat, padre)
+    o.location = lugar; return o
+def cilindro(nombre, lugar, r1, r2, alto, mat, padre=None, lados=40):
+    c = [(math.cos(2*math.pi*i/lados), math.sin(2*math.pi*i/lados)) for i in range(lados)]
+    v = [(x*r1, y*r1, -alto/2) for x, y in c] + [(x*r2, y*r2, alto/2) for x, y in c]
+    f = [(i, (i+1) % lados, (i+1) % lados+lados, i+lados) for i in range(lados)] + [tuple(range(lados-1, -1, -1)), tuple(range(lados, 2*lados))]
+    o = malla(nombre, v, f, mat, padre); o.location = lugar; return o
+
+ROJO = material(&quot;Rojo&quot;, (0.55, 0.03, 0.02))
+BLANCO = material(&quot;Blanco&quot;, (0.8, 0.78, 0.7))
+MADERA = material(&quot;Madera&quot;, (0.30, 0.13, 0.05))
+ROCA = material(&quot;Roca&quot;, (0.10, 0.10, 0.11), 0.9)
+AGUA = material(&quot;Agua&quot;, (0.01, 0.18, 0.75))
+
+barco = bpy.data.objects.new(&quot;Barco&quot;, None); escena.collection.objects.link(barco); barco.rotation_euler = (0, 0, -0.45)
+caja(&quot;Fea casco&quot;, (0, 0, 0.4), (3, 7, 1.6), ROJO, barco)
+caja(&quot;Fea cabina&quot;, (0, 1.6, 2.2), (2, 2, 2), BLANCO, barco)
+caja(&quot;Fea faro&quot;, (-9, 26, 6), (2.5, 2.5, 14), BLANCO)
+caja(&quot;Mar&quot;, (0, 60, -0.5), (300, 200, 1), AGUA)
+
+sol = bpy.data.objects.new(&quot;Sol&quot;, bpy.data.lights.new(&quot;Sol&quot;, &quot;SUN&quot;)); escena.collection.objects.link(sol)
+sol.rotation_euler = (0.8, 0, 0.6); sol.data.energy = 3
+camara = bpy.data.objects.new(&quot;Camara&quot;, bpy.data.cameras.new(&quot;Camara&quot;)); escena.collection.objects.link(camara)
+camara.location = (3.6, -17, 4.2); camara.data.lens = 26; camara.data.sensor_fit = &quot;VERTICAL&quot;
+camara.rotation_euler = (Vector((0, 3, 5.6)) - camara.location).to_track_quat(&quot;-Z&quot;, &quot;Y&quot;).to_euler()
+escena.camera = camara
+escena.render.resolution_x, escena.render.resolution_y = 1080, 1920</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Así empieza: solo cajas"><img src="../../img/pasos/kraken_01.webp" alt="Así empieza: solo cajas" width="540" height="960" loading="lazy"></button><figcaption>Así empieza: solo cajas</figcaption></figure><p class="ok"><b>Va bien si</b> ves cuatro cajas de colores.</p><details class="ay"><summary>No me sale</summary><div><h3>No veo nada</h3><p>Pon el ratón sobre la vista 3D y pulsa 0 en el teclado numérico. Si no tienes, usa el menú View, Cameras, Active Camera.</p><h3>Quiero ver colores y luces</h3><p>Ratón sobre la vista 3D, tecla Z y elige Rendered.</p></div></details><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso5" tabindex="-1"><p class="num">Paso 5 de 16</p><h2>1. Modelado procedural</h2><p>El barco deja de ser una caja. Cada tabla sale de una fórmula.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Técnica 1, modelado procedural. Sustituye las cajas: genera el casco con tablas solapadas a partir de una función matemática, más cubierta de tablones, borda, cabina, mástil y cuerdas. Haz el faro con tramos rojos y blancos, balcón y rocas. Deja como variables el número de tablas y de trozos.</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo <b>debajo del todo</b>, después del anterior y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 2</p><pre tabindex="0"># ===== 2. 1. Modelado procedural =====
+for o in list(bpy.data.objects):
+    if o.name.startswith(&quot;Fea&quot;): bpy.data.objects.remove(o)
+
+# El casco: cada punto sale de una fórmula. a lo largo (0 popa, 1 proa), b de abajo (0) a arriba (1)
+def casco(a, b, lado, fuera=0.0):
+    ancho = 1.75*(1 - max(0, (a-0.4)/0.6)**2.3)*(0.85+0.15*min(1, a/0.3))
+    alto = 1.25 + 1.1*max(0, (a-0.4)/0.6)**2
+    x = ancho*math.sin(min(1, b)*math.pi/2)**0.6 + fuera
+    return (lado*x, 3.8 - 7.8*a - 0.7*b*a**4, -0.8 + (alto+0.8)*b)
+
+TABLAS, TROZOS = 8, 36      # cuántas tablas y cuántos trozos tiene cada una
+for lado in (-1, 1):
+    for t in range(TABLAS):
+        v = []
+        for i in range(TROZOS+1):
+            a = i/TROZOS; v += [casco(a, t/TABLAS, lado, 0.06), casco(a, min(1, (t+1)/TABLAS+0.02), lado)]
+        o = malla(&quot;Tabla&quot;, v, [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(TROZOS)], BLANCO if t == TABLAS-2 else ROJO, barco, True)
+        g = o.modifiers.new(&quot;Grosor&quot;, &quot;SOLIDIFY&quot;); g.thickness = 0.06
+popa = [casco(0, k/10, -1) for k in range(11)] + [casco(0, k/10, 1) for k in range(10, -1, -1)]
+malla(&quot;Popa&quot;, popa, [tuple(range(len(popa)))], ROJO, barco)
+for k in range(-5, 6):      # la cubierta, tablón a tablón
+    x = k*0.29; largo = [i/40 for i in range(41) if 1.75*(1-max(0, (i/40-0.4)/0.6)**2.3)*0.85 &gt; abs(x)+0.1]
+    if len(largo) &gt; 2: caja(&quot;Tablon&quot;, (x, 3.8-7.8*(largo[0]+largo[-1])/2, 0.75), (0.27, 7.8*(largo[-1]-largo[0]), 0.08), MADERA, barco)
+
+def tubo(nombre, puntos, grosor, mat, padre=None):
+    c = bpy.data.curves.new(nombre, &quot;CURVE&quot;); c.dimensions = &quot;3D&quot;; c.bevel_depth = grosor; s = c.splines.new(&quot;POLY&quot;); s.points.add(len(puntos)-1)
+    for q, p in zip(s.points, puntos): q.co = (*p, 1)
+    c.materials.append(mat); o = bpy.data.objects.new(nombre, c); escena.collection.objects.link(o); o.parent = padre; return o
+CUERDA = material(&quot;Cuerda&quot;, (0.45, 0.33, 0.16), 0.9)
+VENTANA = material(&quot;Ventana&quot;, (1.0, 0.45, 0.10), 0.3)
+for lado in (-1, 1): tubo(&quot;Borda&quot;, [casco(i/40, 1, lado) for i in range(41)], 0.09, MADERA, barco)
+for x in (-0.9, 0.9):
+    for y in (1.0, 2.8): caja(&quot;Poste&quot;, (x, y, 1.9), (0.16, 0.16, 2.3), MADERA, barco)
+for k in range(7): caja(&quot;Pared&quot;, (-0.78+k*0.26, 1.0, 1.35), (0.24, 0.08, 1.2), BLANCO, barco)
+caja(&quot;Cristal&quot;, (0, 1.02, 2.4), (1.6, 0.04, 0.85), VENTANA, barco)
+caja(&quot;Techo&quot;, (0, 1.9, 3.1), (2.4, 2.5, 0.14), ROJO, barco)
+cilindro(&quot;Mastil&quot;, (0, 2.0, 4.9), 0.08, 0.05, 3.6, MADERA, barco)
+for p in ((-1.6, 0.6, 1.4), (1.6, 0.6, 1.4), (0, -3.9, 2.4)): tubo(&quot;Cabo&quot;, [(0, 2.0, 6.5), p], 0.02, CUERDA, barco)
+
+FARO = Vector((-9, 26, 0)); LAMPARA = material(&quot;Lampara&quot;, (1.0, 0.8, 0.45), 0.3)
+for k in range(6): cilindro(&quot;Torre&quot;, FARO+Vector((0, 0, 3.2+2*k)), 1.6-0.1*k, 1.5-0.1*k, 2, ROJO if k % 2 else BLANCO)
+cilindro(&quot;Balcon&quot;, FARO+Vector((0, 0, 14.3)), 1.5, 1.5, 0.25, ROCA); cilindro(&quot;Foco&quot;, FARO+Vector((0, 0, 15.3)), 0.75, 0.75, 1.7, LAMPARA); cilindro(&quot;Tejado&quot;, FARO+Vector((0, 0, 16.7)), 1.15, 0.08, 1.1, ROJO)
+for k in range(26):
+    r = random.uniform(1.2, 3.2); p = FARO+Vector((random.uniform(-9, 7), random.uniform(-3, 4), random.uniform(-0.6, 0.9)))
+    v = [(r*random.uniform(0.6, 1.1)*math.cos(a)*math.cos(e), r*random.uniform(0.6, 1.1)*math.sin(a)*math.cos(e), r*0.75*math.sin(e)) for e in (-0.6, 0.1, 0.7) for a in [2*math.pi*i/9 for i in range(9)]] + [(0, 0, r*0.8)]
+    f = [(9*j+i, 9*j+(i+1) % 9, 9*j+9+(i+1) % 9, 9*j+9+i) for j in range(2) for i in range(9)] + [(18+i, 18+(i+1) % 9, 27) for i in range(9)]
+    malla(&quot;Roca&quot;, v, f, ROCA).location = p</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Bloque 2: barco, faro y rocas"><img src="../../img/pasos/kraken_02.webp" alt="Bloque 2: barco, faro y rocas" width="540" height="960" loading="lazy"></button><figcaption>Bloque 2: barco, faro y rocas</figcaption></figure><p class="ok"><b>Va bien si</b> el casco tiene tablas y el faro tiene rayas.</p><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso6" tabindex="-1"><p class="num">Paso 6 de 16</p><h2>2. Simulación oceánica FFT</h2><p>Blender trae un simulador de mar: suma muchas olas de tamaños distintos.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Técnica 2, simulación oceánica FFT. Cambia el suelo azul por un modificador Ocean: tamaño 40, repetido 4 x 4, resolución 14, choppiness 1.2 y olas de tormenta. Calcula la altura del agua donde está el barco y apóyalo ahí, algo inclinado.</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo <b>debajo del todo</b>, después del anterior y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 3</p><pre tabindex="0"># ===== 3. 2. Simulación oceánica FFT =====
+bpy.data.objects.remove(bpy.data.objects[&quot;Mar&quot;])
+OLAS = 3.6                  # altura de las olas: súbelo para una tormenta peor
+mar = malla(&quot;Mar&quot;, [(0, 0, 0)], [], AGUA); oceano = mar.modifiers.new(&quot;Oceano&quot;, &quot;OCEAN&quot;)
+oceano.geometry_mode = &quot;GENERATE&quot;; oceano.repeat_x = oceano.repeat_y = 4; oceano.spatial_size = 40
+oceano.resolution = oceano.viewport_resolution = 14; oceano.wave_scale = OLAS; oceano.choppiness = 1.2
+oceano.wind_velocity = 16; oceano.random_seed = 3; oceano.time = 3
+bpy.context.view_layer.update()
+def malla_del_mar():
+    e = mar.evaluated_get(bpy.context.evaluated_depsgraph_get()); return e.data
+xs = [v.co.x for v in malla_del_mar().vertices]; ys = [v.co.y for v in malla_del_mar().vertices]
+mar.location = (-(min(xs)+max(xs))/2, -min(ys)-26, 0)
+PICO = max(v.co.z for v in malla_del_mar().vertices)   # la ola más alta
+def altura(x, y):           # a qué altura está el agua en un punto
+    cerca = [v.co.z for v in malla_del_mar().vertices if abs(v.co.x+mar.location.x-x) &lt; 0.6 and abs(v.co.y+mar.location.y-y) &lt; 0.6]
+    return sum(cerca)/max(1, len(cerca))
+barco.location.z = altura(0, 0)+0.35; barco.rotation_euler = (-0.10, 0.09, -0.45)
+camara.location.z = max(camara.location.z, altura(camara.location.x, camara.location.y)+2)</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Bloque 3: el suelo se vuelve mar"><img src="../../img/pasos/kraken_03.webp" alt="Bloque 3: el suelo se vuelve mar" width="540" height="960" loading="lazy"></button><figcaption>Bloque 3: el suelo se vuelve mar</figcaption></figure><div class="enl"><a class="b2" href="https://docs.blender.org/manual/en/latest/modeling/modifiers/physics/ocean.html" target="_blank" rel="noopener">Manual: modificador Ocean <span aria-hidden="true">↗</span></a></div><p class="ok"><b>Va bien si</b> el suelo azul tiene olas y el barco flota encima.</p><details class="ay"><summary>No me sale</summary><div><h3>Va muy lento</h3><p>Baja oceano.resolution de 14 a 8 mientras pruebas.</p></div></details><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso7" tabindex="-1"><p class="num">Paso 7 de 16</p><h2>3. Materiales PBR</h2><p>PBR quiere decir que cada material refleja la luz como el de verdad.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Técnica 3, materiales PBR. Con Principled BSDF y texturas Noise: pintura vieja con óxido, madera oscura y roca mojada. Que la rugosidad y el relieve (Bump) cambien con el mismo ruido. Agua casi negra, rugosidad 0,07, IOR 1,333 y rizos pequeños en el relieve.</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo <b>debajo del todo</b>, después del anterior y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 4</p><pre tabindex="0"># ===== 4. 3. Materiales PBR =====
+def desgasta(mat, sucio, tam=1.4, cantidad=0.5, relieve=0.35):
+    n, l = mat.node_tree.nodes, mat.node_tree.links; b = principal(mat)
+    coord, ruido, rampa, rug, bump = [n.new(t) for t in (&quot;ShaderNodeTexCoord&quot;, &quot;ShaderNodeTexNoise&quot;, &quot;ShaderNodeValToRGB&quot;, &quot;ShaderNodeMapRange&quot;, &quot;ShaderNodeBump&quot;)]
+    ruido.inputs[&quot;Scale&quot;].default_value = tam; ruido.inputs[&quot;Detail&quot;].default_value = 10
+    l.new(coord.outputs[&quot;Object&quot;], ruido.inputs[&quot;Vector&quot;]); l.new(ruido.outputs[0], rampa.inputs[0])
+    e = rampa.color_ramp.elements; e[0].position, e[1].position = cantidad-0.12, cantidad+0.10     # más cantidad = más viejo
+    e[0].color, e[1].color = (*sucio, 1), tuple(b.inputs[&quot;Base Color&quot;].default_value); l.new(rampa.outputs[0], b.inputs[&quot;Base Color&quot;])
+    rug.inputs[&quot;To Min&quot;].default_value, rug.inputs[&quot;To Max&quot;].default_value = 0.75, 0.30
+    l.new(ruido.outputs[0], rug.inputs[&quot;Value&quot;]); l.new(rug.outputs[0], b.inputs[&quot;Roughness&quot;])
+    bump.inputs[&quot;Strength&quot;].default_value = relieve; bump.inputs[&quot;Distance&quot;].default_value = 0.05
+    l.new(ruido.outputs[0], bump.inputs[&quot;Height&quot;]); l.new(bump.outputs[0], b.inputs[&quot;Normal&quot;])
+desgasta(ROJO, (0.05, 0.015, 0.008)); desgasta(BLANCO, (0.16, 0.10, 0.05), 1.7, 0.47)
+desgasta(MADERA, (0.03, 0.012, 0.005), 3); desgasta(ROCA, (0.012, 0.012, 0.014), 1.2, 0.5, 1.0)
+b = principal(AGUA); b.inputs[&quot;Base Color&quot;].default_value = (0.003, 0.022, 0.032, 1); b.inputs[&quot;Roughness&quot;].default_value = 0.07; b.inputs[&quot;IOR&quot;].default_value = 1.333
+n, l = AGUA.node_tree.nodes, AGUA.node_tree.links
+sitio, rizo, bump = n.new(&quot;ShaderNodeNewGeometry&quot;), n.new(&quot;ShaderNodeTexNoise&quot;), n.new(&quot;ShaderNodeBump&quot;)
+rizo.inputs[&quot;Scale&quot;].default_value = 1.6; rizo.inputs[&quot;Detail&quot;].default_value = 9; bump.inputs[&quot;Strength&quot;].default_value = 0.5; bump.inputs[&quot;Distance&quot;].default_value = 0.15
+l.new(sitio.outputs[&quot;Position&quot;], rizo.inputs[&quot;Vector&quot;]); l.new(rizo.outputs[0], bump.inputs[&quot;Height&quot;]); l.new(bump.outputs[0], b.inputs[&quot;Normal&quot;])</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Bloque 4: óxido, sal y madera vieja"><img src="../../img/pasos/kraken_04.webp" alt="Bloque 4: óxido, sal y madera vieja" width="540" height="960" loading="lazy"></button><figcaption>Bloque 4: óxido, sal y madera vieja</figcaption></figure><div class="enl"><a class="b2" href="https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html" target="_blank" rel="noopener">Manual: Principled BSDF <span aria-hidden="true">↗</span></a></div><p class="ok"><b>Va bien si</b> la pintura tiene manchas y el agua refleja.</p><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso8" tabindex="-1"><p class="num">Paso 8 de 16</p><h2>4. Cielo procedural</h2><p>Se hace de noche. Es el cambio más grande de todos.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Técnica 4, cielo procedural. En el World, haz nubes de tormenta con Noise y ColorRamp en azules muy oscuros. Convierte el sol en luna, fría y desde atrás. Enciende la cabina con luz naranja y la lámpara del faro. Usa AgX con contraste medio alto.</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo <b>debajo del todo</b>, después del anterior y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 5</p><pre tabindex="0"># ===== 5. 4. Cielo procedural =====
+n, l = mundo.node_tree.nodes, mundo.node_tree.links
+coord, estira, nubes, rampa = [n.new(t) for t in (&quot;ShaderNodeTexCoord&quot;, &quot;ShaderNodeMapping&quot;, &quot;ShaderNodeTexNoise&quot;, &quot;ShaderNodeValToRGB&quot;)]
+estira.inputs[&quot;Scale&quot;].default_value = (1.5, 1.5, 3); nubes.inputs[&quot;Scale&quot;].default_value = 2.3; nubes.inputs[&quot;Detail&quot;].default_value = 11
+e = rampa.color_ramp.elements; e[0].position, e[1].position = 0.36, 0.76     # junta los dos números = nubes más duras
+e[0].color, e[1].color = (0.002, 0.005, 0.012, 1), (0.20, 0.34, 0.44, 1); m = e.new(0.54); m.color = (0.012, 0.035, 0.065, 1)
+l.new(coord.outputs[&quot;Generated&quot;], estira.inputs[&quot;Vector&quot;]); l.new(estira.outputs[0], nubes.inputs[&quot;Vector&quot;]); l.new(nubes.outputs[0], rampa.inputs[0]); l.new(rampa.outputs[0], fondo.inputs[0])
+fondo.inputs[1].default_value = 0.7
+sol.data.energy = 2.4; sol.data.color = (0.55, 0.75, 1.0)                     # el sol ahora es la luna, desde atrás
+sol.rotation_euler = (Vector((0, 0, 0)) - Vector((9, 22, 15))).to_track_quat(&quot;-Z&quot;, &quot;Y&quot;).to_euler()
+def luz(tipo, lugar, fuerza, color, tam=1.0, mira=None, padre=None):
+    d = bpy.data.lights.new(&quot;Luz&quot;, tipo); d.energy = fuerza; d.color = color
+    if tipo == &quot;AREA&quot;: d.size = tam
+    else: d.shadow_soft_size = tam
+    o = bpy.data.objects.new(&quot;Luz&quot;, d); escena.collection.objects.link(o); o.location = lugar; o.parent = padre
+    if mira: o.rotation_euler = (Vector(mira) - Vector(lugar)).to_track_quat(&quot;-Z&quot;, &quot;Y&quot;).to_euler()
+    return o
+suave = luz(&quot;AREA&quot;, (-6, -14, 7), 550, (0.55, 0.75, 1.0), 5, (0, 0, 2))
+FAROL = material(&quot;Farol&quot;, (1.0, 0.45, 0.10), 0.3, brillo=30); cilindro(&quot;Farol&quot;, (0, 0.6, 2.75), 0.12, 0.12, 0.3, FAROL, barco)
+luz(&quot;POINT&quot;, (0, 0.1, 2.7), 260, (1.0, 0.5, 0.18), 0.2, padre=barco)
+principal(VENTANA).inputs[&quot;Emission Strength&quot;].default_value = 4; principal(LAMPARA).inputs[&quot;Emission Strength&quot;].default_value = 30
+escena.view_settings.view_transform = &quot;AgX&quot;; escena.view_settings.look = &quot;AgX - Medium High Contrast&quot;; escena.view_settings.exposure = 0.6</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Bloque 5: cae la noche"><img src="../../img/pasos/kraken_05.webp" alt="Bloque 5: cae la noche" width="540" height="960" loading="lazy"></button><figcaption>Bloque 5: cae la noche</figcaption></figure><p class="ok"><b>Va bien si</b> es de noche y la cabina está encendida.</p><details class="ay"><summary>No me sale</summary><div><h3>Está todo negro</h3><p>Sube view_settings.exposure de 0.6 a 1.5.</p></div></details><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso9" tabindex="-1"><p class="num">Paso 9 de 16</p><h2>5. Dispersión subsuperficial</h2><p>La luz entra en la parte fina de la ola y sale verde.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Técnica 5, dispersión subsuperficial. Usa la altura de la ola como máscara: abajo, agua oscura; en la cresta, turquesa. Sube Subsurface Weight a 0,4 y añade un poco de emisión verdosa solo en la parte alta.</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo <b>debajo del todo</b>, después del anterior y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 6</p><pre tabindex="0"># ===== 6. 5. Dispersión subsuperficial =====
+b = principal(AGUA); n, l = AGUA.node_tree.nodes, AGUA.node_tree.links
+partes, cresta, color = n.new(&quot;ShaderNodeSeparateXYZ&quot;), n.new(&quot;ShaderNodeMapRange&quot;), n.new(&quot;ShaderNodeValToRGB&quot;)
+cresta.inputs[&quot;From Min&quot;].default_value, cresta.inputs[&quot;From Max&quot;].default_value = PICO*0.05, PICO*0.95     # solo la parte alta de la ola
+l.new(sitio.outputs[&quot;Position&quot;], partes.inputs[0]); l.new(partes.outputs[&quot;Z&quot;], cresta.inputs[&quot;Value&quot;]); l.new(cresta.outputs[0], color.inputs[0])
+e = color.color_ramp.elements; e[0].color, e[1].color = (0.002, 0.015, 0.024, 1), (0.02, 0.36, 0.34, 1); l.new(color.outputs[0], b.inputs[&quot;Base Color&quot;])
+b.inputs[&quot;Subsurface Weight&quot;].default_value = 0.4; b.inputs[&quot;Subsurface Radius&quot;].default_value = (0.3, 1.2, 1.0); b.inputs[&quot;Subsurface Scale&quot;].default_value = 0.6
+brilla, potencia = n.new(&quot;ShaderNodeMath&quot;), n.new(&quot;ShaderNodeMath&quot;); potencia.operation = &quot;POWER&quot;; potencia.inputs[1].default_value = 2.5; brilla.operation = &quot;MULTIPLY&quot;
+brilla.inputs[1].default_value = 0.35                                          # más = la ola se enciende más por dentro
+l.new(cresta.outputs[0], potencia.inputs[0]); l.new(potencia.outputs[0], brilla.inputs[0]); l.new(brilla.outputs[0], b.inputs[&quot;Emission Strength&quot;])
+b.inputs[&quot;Emission Color&quot;].default_value = (0.01, 0.6, 0.5, 1)</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Bloque 6: la luz atraviesa la ola"><img src="../../img/pasos/kraken_06.webp" alt="Bloque 6: la luz atraviesa la ola" width="540" height="960" loading="lazy"></button><figcaption>Bloque 6: la luz atraviesa la ola</figcaption></figure><p class="ok"><b>Va bien si</b> la parte alta de las olas se ve turquesa.</p><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso10" tabindex="-1"><p class="num">Paso 10 de 16</p><h2>6. Máscara de espuma</h2><p>Solo hay espuma donde la ola rompe.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Técnica 6, máscara de espuma. Suma la altura de la ola y un Noise muy detallado, y corta el resultado con un Map Range estrecho. Donde la máscara sea blanca, pinta espuma clara y mate.</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo <b>debajo del todo</b>, después del anterior y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 7</p><pre tabindex="0"># ===== 7. 6. Máscara de espuma =====
+b = principal(AGUA); n, l = AGUA.node_tree.nodes, AGUA.node_tree.links
+rompe, suma, corte, mezcla, seco = n.new(&quot;ShaderNodeTexNoise&quot;), n.new(&quot;ShaderNodeMath&quot;), n.new(&quot;ShaderNodeMapRange&quot;), n.new(&quot;ShaderNodeMix&quot;), n.new(&quot;ShaderNodeMapRange&quot;)
+rompe.inputs[&quot;Scale&quot;].default_value = 1.1; rompe.inputs[&quot;Detail&quot;].default_value = 13; rompe.inputs[&quot;Roughness&quot;].default_value = 0.72
+l.new(sitio.outputs[&quot;Position&quot;], rompe.inputs[&quot;Vector&quot;])
+suma.operation = &quot;ADD&quot;; l.new(cresta.outputs[0], suma.inputs[0]); l.new(rompe.outputs[0], suma.inputs[1])     # altura + ruido
+corte.inputs[&quot;From Min&quot;].default_value, corte.inputs[&quot;From Max&quot;].default_value = 0.88, 1.02                   # baja los dos = más espuma
+l.new(suma.outputs[0], corte.inputs[&quot;Value&quot;])
+mezcla.data_type = &quot;RGBA&quot;; mezcla.inputs[&quot;B&quot;].default_value = (0.62, 0.72, 0.74, 1)
+l.new(corte.outputs[0], mezcla.inputs[&quot;Factor&quot;]); l.new(color.outputs[0], mezcla.inputs[&quot;A&quot;]); l.new(mezcla.outputs[&quot;Result&quot;], b.inputs[&quot;Base Color&quot;])
+seco.inputs[&quot;To Min&quot;].default_value, seco.inputs[&quot;To Max&quot;].default_value = 0.07, 0.8; l.new(corte.outputs[0], seco.inputs[&quot;Value&quot;]); l.new(seco.outputs[0], b.inputs[&quot;Roughness&quot;])</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Bloque 7: espuma en las crestas"><img src="../../img/pasos/kraken_07.webp" alt="Bloque 7: espuma en las crestas" width="540" height="960" loading="lazy"></button><figcaption>Bloque 7: espuma en las crestas</figcaption></figure><p class="ok"><b>Va bien si</b> las crestas tienen blanco y los valles no.</p><details class="ay"><summary>No me sale</summary><div><h3>Sale demasiada espuma</h3><p>Sube los dos números de corte: de 0.88 y 1.02 a 0.95 y 1.09.</p></div></details><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso11" tabindex="-1"><p class="num">Paso 11 de 16</p><h2>7. Luz volumétrica</h2><p>Para ver un rayo de luz hace falta aire con humedad.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Técnica 7, luz volumétrica. Pon un foco Spot estrecho en el faro y mete la escena en una caja con Volume Scatter, densidad 0,0015. Quita las demás luces del volumen, para que solo se vea el rayo del faro.</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo <b>debajo del todo</b>, después del anterior y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 8</p><pre tabindex="0"># ===== 8. 7. Luz volumétrica =====
+apunta = Vector((0.9, -0.55, 0.06)).normalized()                              # hacia dónde mira el faro
+foco = luz(&quot;SPOT&quot;, FARO+Vector((0, 0, 15.3))+apunta*1.4, 5000000, (1.0, 0.75, 0.38), 0.4); foco.data.spot_size = math.radians(7); foco.data.spot_blend = 0.5
+foco.rotation_euler = apunta.to_track_quat(&quot;-Z&quot;, &quot;Y&quot;).to_euler()
+AIRE = bpy.data.materials.new(&quot;Aire&quot;); AIRE.use_nodes = True; n, l = AIRE.node_tree.nodes, AIRE.node_tree.links; n.remove(principal(AIRE))
+humedo = n.new(&quot;ShaderNodeVolumeScatter&quot;); humedo.inputs[&quot;Density&quot;].default_value = 0.0015; humedo.inputs[&quot;Anisotropy&quot;].default_value = 0.4     # más densidad = más niebla
+l.new(humedo.outputs[0], next(x for x in n if x.type == &quot;OUTPUT_MATERIAL&quot;).inputs[&quot;Volume&quot;]); caja(&quot;Aire&quot;, (0, 50, 25), (260, 160, 80), AIRE)
+for o in bpy.data.objects:                                                    # solo el faro ilumina la niebla
+    if o.type == &quot;LIGHT&quot; and o != foco: o.visible_volume_scatter = False</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Bloque 8: el faro corta el aire"><img src="../../img/pasos/kraken_08.webp" alt="Bloque 8: el faro corta el aire" width="540" height="960" loading="lazy"></button><figcaption>Bloque 8: el faro corta el aire</figcaption></figure><div class="enl"><a class="b2" href="https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/volume_scatter.html" target="_blank" rel="noopener">Manual: Volume Scatter <span aria-hidden="true">↗</span></a></div><p class="ok"><b>Va bien si</b> sale un rayo del faro.</p><details class="ay"><summary>No me sale</summary><div><h3>Todo se ve gris</h3><p>Hay demasiada niebla. Baja la densidad de 0.0015 a 0.0008.</p></div></details><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso12" tabindex="-1"><p class="num">Paso 12 de 16</p><h2>8. Sistema de partículas</h2><p>Miles de gotas dentro de una sola malla, para que no pese.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Técnica 8, partículas por código. Haz 2600 gotas de lluvia finas e inclinadas en una sola malla, y 2600 gotas pequeñas que salten de la proa con gravedad de verdad (4,9 por el tiempo al cuadrado).</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo <b>debajo del todo</b>, después del anterior y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 9</p><pre tabindex="0"># ===== 9. 8. Sistema de partículas =====
+GOTA = material(&quot;Gota&quot;, (0.6, 0.8, 0.95), 0.2, brillo=0.35); principal(GOTA).inputs[&quot;Alpha&quot;].default_value = 0.4
+v, f = [], []
+for k in range(2600):                                                         # la lluvia: una sola malla
+    y = -12+random.random()*50; x = random.uniform(-1, 1)*(4+0.45*(y+17)); z = random.uniform(0, 24); g = 0.006+0.0005*(y+13); a = random.uniform(0.4, 0.9); i = len(v)
+    v += [(x-g, y, z), (x+g, y, z), (x+g-0.2*a, y, z-a), (x-g-0.2*a, y, z-a)]; f.append((i, i+1, i+2, i+3))
+lluvia = malla(&quot;Lluvia&quot;, v, f, GOTA)
+ESPUMA = material(&quot;Salpicadura&quot;, (0.8, 0.9, 0.95), 0.3); v, f = [], []
+for k in range(2600):                                                         # el agua que levanta la proa
+    lado = random.choice((-1, 1)); p = barco.matrix_basis @ Vector(casco(random.uniform(0.72, 1), 0.35, lado)); t = random.uniform(0.05, 0.75)
+    d = Vector((lado*random.uniform(1, 4.5), random.uniform(-2.5, 1.5), random.uniform(1.5, 7)))*random.random()**0.4
+    q = p+d*t+Vector((0, 0, -4.9*t*t)); r = random.choice((0.008, 0.012, 0.018, 0.028)); i = len(v)       # 4,9 = la mitad de la gravedad
+    v += [q+Vector(c)*r for c in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1.8), (0, 0, -1.8))]
+    f += [(i+a, i+b_, i+c) for a, b_, c in ((0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5))]
+salpicadura = malla(&quot;Salpicadura&quot;, v, f, ESPUMA)</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Bloque 9: lluvia y salpicaduras"><img src="../../img/pasos/kraken_09.webp" alt="Bloque 9: lluvia y salpicaduras" width="540" height="960" loading="lazy"></button><figcaption>Bloque 9: lluvia y salpicaduras</figcaption></figure><p class="ok"><b>Va bien si</b> hay lluvia y salpicaduras en la proa.</p><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso13" tabindex="-1"><p class="num">Paso 13 de 16</p><h2>9. Profundidad de campo</h2><p>Enfoca el barco y desenfoca lo que hay lejos, como una cámara de cine.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Técnica 9, profundidad de campo. Actívala en la cámara, enfoca el barco midiendo la distancia y baja el f-stop hasta que el faro quede algo borroso.</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo <b>debajo del todo</b>, después del anterior y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 10</p><pre tabindex="0"># ===== 10. 9. Profundidad de campo =====
+camara.data.dof.use_dof = True
+camara.data.dof.focus_distance = (camara.location - (barco.location+Vector((0, 0, 2)))).length      # enfoca el barco
+camara.data.dof.aperture_fstop = 0.12                                         # más pequeño = fondo más borroso</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Bloque 10: ya parece cine. Demasiado tranquilo…"><img src="../../img/pasos/kraken_10.webp" alt="Bloque 10: ya parece cine. Demasiado tranquilo…" width="540" height="960" loading="lazy"></button><figcaption>Bloque 10: ya parece cine. Demasiado tranquilo…</figcaption></figure><div class="enl"><a class="b2" href="https://docs.blender.org/manual/en/latest/render/cameras.html" target="_blank" rel="noopener">Manual: cámara <span aria-hidden="true">↗</span></a></div><p class="ok"><b>Va bien si</b> el barco está nítido y el faro no.</p><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso14" tabindex="-1"><p class="num">Paso 14 de 16</p><h2>10. Cinemática inversa</h2><p>Tú dices dónde va la punta del brazo y las articulaciones se colocan solas. Aquí está lo que había debajo del barco.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Técnica 10, cinemática inversa. Escribe una función FABRIK: le doy la base, el objetivo y el largo, y coloca 28 articulaciones. Conviértelas en un tentáculo que se afina, con la punta enroscada y dos filas de ventosas. Haz cuatro alrededor del barco y, detrás, la cabeza de un kraken con ojos naranjas y pupila vertical.</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo <b>debajo del todo</b>, después del anterior y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 11</p><pre tabindex="0"># ===== 11. 10. Cinemática inversa =====
+PIEL = material(&quot;Piel&quot;, (0.30, 0.025, 0.05), 0.3); desgasta(PIEL, (0.03, 0.006, 0.02), 1.3, 0.5, 0.6); principal(PIEL).inputs[&quot;Coat Weight&quot;].default_value = 0.6
+VENTOSA = material(&quot;Ventosa&quot;, (0.62, 0.30, 0.22), 0.35)
+def brazo_ik(base, objetivo, largo, curva, trozos=28):
+    # Cinemática inversa (FABRIK): tú dices dónde va la punta y las articulaciones se colocan solas
+    base, objetivo, curva = Vector(base), Vector(objetivo), Vector(curva); paso = largo/(trozos-1)
+    p = [base.lerp(objetivo, i/(trozos-1)) + curva*math.sin(math.pi*i/(trozos-1)) for i in range(trozos)]
+    for vuelta in range(30):
+        p[-1] = objetivo.copy()
+        for i in range(trozos-2, -1, -1): p[i] = p[i+1] + (p[i]-p[i+1]).normalized()*paso
+        p[0] = base.copy()
+        for i in range(1, trozos): p[i] = p[i-1] + (p[i]-p[i-1]).normalized()*paso
+    return p
+def tentaculo(base, objetivo, largo, curva, grueso, cara, rizo=1.5):
+    p = brazo_ik(base, objetivo, largo, curva); d = (p[-1]-p[-2]).normalized(); cara = Vector(cara); eje = d.cross(cara).normalized(); paso = largo/27*0.6
+    from mathutils import Matrix
+    for k in range(20): d = Matrix.Rotation(rizo*(0.10+0.02*k), 3, eje) @ d; p.append(p[-1]+d*paso); paso *= 0.955      # la punta se enrosca
+    q = []
+    for i in range(len(p)-1):                                                 # suaviza el camino
+        a, b_, c, e = p[max(0, i-1)], p[i], p[i+1], p[min(len(p)-1, i+2)]
+        for s in range(4): u = s/4; q.append(0.5*((2*b_)+(c-a)*u+(2*a-5*b_+4*c-e)*u*u+(3*b_-a-3*c+e)*u**3))
+    N, L = len(q), 20; v, normal, lista = [], None, []
+    for i in range(N):
+        t = (q[min(N-1, i+1)]-q[max(0, i-1)]).normalized(); normal = cara if normal is None else normal; normal = (normal-t*normal.dot(t)).normalized(); lado = t.cross(normal); r = grueso*((1-i/N)**0.85*0.97+0.03)
+        v += [q[i]+(normal*math.cos(2*math.pi*k/L)+lado*math.sin(2*math.pi*k/L))*r for k in range(L)]; lista.append((q[i], normal, lado, r))
+    malla(&quot;Tentaculo&quot;, v, [(i*L+k, i*L+(k+1) % L, (i+1)*L+(k+1) % L, (i+1)*L+k) for i in range(N-1) for k in range(L)], PIEL, None, True)
+    i = 5; vv, ff = [], []
+    while i &lt; N-3:                                                            # dos filas de ventosas
+        c, nn, ll, r = lista[i]
+        for s in (-1, 1):
+            hacia = (nn*math.cos(0.42)+ll*math.sin(0.42)*s).normalized(); x = hacia.orthogonal().normalized(); y = hacia.cross(x); o = c+hacia*r*0.9
+            for radio, sube in ((0.34, -0.05), (0.34, 0.10), (0.24, 0.13), (0.10, 0.02)):
+                vv += [o+(x*math.cos(2*math.pi*k/14)+y*math.sin(2*math.pi*k/14))*radio*r+hacia*sube*r for k in range(14)]
+            j = len(vv)-56; ff += [(j+14*m_+k, j+14*m_+(k+1) % 14, j+14*(m_+1)+(k+1) % 14, j+14*(m_+1)+k) for m_ in range(3) for k in range(14)] + [tuple(range(j+42, j+56))]
+        largo_ = 0
+        while i &lt; N-3 and largo_ &lt; r*0.75: largo_ += (q[i+1]-q[i]).length; i += 1
+    malla(&quot;Ventosas&quot;, vv, ff, VENTOSA, None, True)
+
+# base, objetivo, largo, curva, grosor, hacia dónde miran las ventosas. Cambia el objetivo: el brazo lo sigue
+tentaculo((-6.5, 9, -2), (-4.6, 5.5, 10.5), 17, (-4, 0, 3), 0.95, (1, -0.5, 0))
+tentaculo((9, 8, -2), (6.0, 3.5, 9.8), 16.5, (3, 0, 3), 1.0, (-1, -0.6, 0), -1.5)
+tentaculo((-5.4, 1.0, -2), (-3.2, -1.2, 4.6), 10, (-3, 0, 2), 0.62, (1, -0.4, -0.2), 1.6)
+tentaculo((6.6, -2.0, -2), (3.4, -2.4, 3.0), 8.5, (2.2, 0, 2), 0.55, (-1, -0.3, 0), -1.7)
+
+CARA = Vector((2.3, 17, 7.2)); v, f = [], []; F, C = 60, 72                   # la cabeza: una esfera deformada
+for j in range(F+1):
+    for i in range(C):
+        e, a = math.pi*(j/F-0.5), 2*math.pi*i/C; x, y, z = math.cos(e)*math.cos(a), math.cos(e)*math.sin(a), math.sin(e); h = 1+0.03*math.sin(z*14)*(z &gt; 0.3)
+        for s in (-1, 1): h += 0.16*math.exp(-((Vector((x, y, z))-Vector((s*0.52, -0.76, 0.38)).normalized()).length/0.2)**2)      # cejas enfadadas
+        v.append(CARA+Vector((x*4.4*(1-0.28*max(0, z)**2)*h, y*4.2*h+max(0, z)**2*1.8, z*(7.6 if z &gt; 0 else 9)*h)))
+for j in range(F): f += [(j*C+i, j*C+(i+1) % C, (j+1)*C+(i+1) % C, (j+1)*C+i) for i in range(C)]
+malla(&quot;Cabeza&quot;, v, f, PIEL, None, True)
+OJO = material(&quot;Ojo&quot;, (1.0, 0.22, 0.01), 0.1, brillo=1.1); PUPILA = material(&quot;Pupila&quot;, (0, 0, 0), 0.1)
+def bola(nombre, centro, radios, mat, mira):
+    v = [(math.cos(math.pi*(j/16-0.5))*math.cos(2*math.pi*i/24), math.cos(math.pi*(j/16-0.5))*math.sin(2*math.pi*i/24), math.sin(math.pi*(j/16-0.5))) for j in range(17) for i in range(24)]
+    o = malla(nombre, v, [(j*24+i, j*24+(i+1) % 24, (j+1)*24+(i+1) % 24, (j+1)*24+i) for j in range(16) for i in range(24)], mat, None, True)
+    o.location = centro; o.scale = radios; o.rotation_euler = mira.to_track_quat(&quot;Z&quot;, &quot;Y&quot;).to_euler(); return o
+for s in (-1, 1):
+    p = CARA+Vector((s*2.05, -2.95, 0.9)); mira = (camara.location-p).normalized()
+    bola(&quot;Ojo&quot;, p, (0.95, 0.95, 0.95), OJO, mira); bola(&quot;Pupila&quot;, p+mira*0.75, (0.14, 0.62, 0.25), PUPILA, mira)
+for lugar, fuerza, tono, tam in (((-6, 5, 15), 6000, (0.55, 0.8, 1.0), 5), ((13, 6, 6), 900, (1.0, 0.35, 0.12), 8)):
+    luz(&quot;AREA&quot;, lugar, fuerza, tono, tam, CARA).visible_volume_scatter = False
+camara.data.dof.aperture_fstop = 0.35</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Bloque 11: el kraken"><img src="../../img/pasos/kraken_11.webp" alt="Bloque 11: el kraken" width="540" height="960" loading="lazy"></button><figcaption>Bloque 11: el kraken</figcaption></figure><p class="ok"><b>Va bien si</b> hay un kraken detrás del barco.</p><details class="ay"><summary>No me sale</summary><div><h3>Quiero mover un brazo</h3><p>En cada línea tentaculo(...), cambia el segundo grupo de números: es el objetivo. El brazo lo sigue.</p></div></details><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso15" tabindex="-1"><p class="num">Paso 15 de 16</p><h2>Muévelo</h2><p>Último bloque: el mar se mueve, el barco cabecea y llueve durante 5 segundos.</p><div class="cop"><p class="et">Prompt para tu IA</p><pre tabindex="0">Último paso: anima 5 segundos a 30 fotogramas. Mueve el tiempo del Ocean, haz que el barco siga la altura del agua y que la lluvia caiga sin cortes. Prepara Cycles con 48 muestras, reducción de ruido, mi tarjeta gráfica si la hay y salida en vídeo MP4 H264.</pre><button type="button" class="b2 copiar">Copiar</button></div><div class="ops"><details class="op"><summary>Prefiero pegar el código ya probado</summary><div><p>Pégalo <b>debajo del todo</b>, después del anterior y pulsa el triángulo de Play.</p><div class="cop"><p class="et">Código del bloque 12</p><pre tabindex="0"># ===== 12. Muévelo =====
+SEGUNDOS = 5; escena.render.fps = 30; escena.frame_start, escena.frame_end = 1, SEGUNDOS*30
+def en_linea(datos):                                                          # velocidad constante
+    from bpy_extras import anim_utils
+    a = datos.animation_data
+    for c in anim_utils.action_get_channelbag_for_slot(a.action, a.action_slot).fcurves:
+        for k in c.keyframe_points: k.interpolation = &quot;LINEAR&quot;
+oceano.time = 3; oceano.keyframe_insert(&quot;time&quot;, frame=1); oceano.time = 3+SEGUNDOS; oceano.keyframe_insert(&quot;time&quot;, frame=escena.frame_end); en_linea(mar)
+copias = lluvia.modifiers.new(&quot;Copias&quot;, &quot;ARRAY&quot;); copias.use_relative_offset = False; copias.use_constant_offset = True; copias.constant_offset_displace = (5.4, 0, 24); copias.count = 2 + SEGUNDOS
+lluvia.location = (0, 0, 0); lluvia.keyframe_insert(&quot;location&quot;, frame=1); lluvia.location = (-5.4*SEGUNDOS, 0, -24*SEGUNDOS); lluvia.keyframe_insert(&quot;location&quot;, frame=escena.frame_end); en_linea(lluvia)
+giro = tuple(barco.rotation_euler)
+for q in range(1, escena.frame_end+1, 5):                                     # el barco sube y baja con el agua (tarda un poco)
+    escena.frame_set(q); t = q/30; barco.location.z = altura(0, 0)+0.35; barco.rotation_euler = (giro[0]+0.08*math.sin(t*1.6+1), giro[1]+0.06*math.sin(t*1.2), giro[2])
+    barco.keyframe_insert(&quot;location&quot;, frame=q); barco.keyframe_insert(&quot;rotation_euler&quot;, frame=q)
+salpicadura.hide_render = salpicadura.hide_viewport = True                    # son gotas quietas: solo para la foto
+
+escena.render.engine = &quot;CYCLES&quot;; escena.cycles.samples = 48; escena.cycles.use_denoising = True
+prefs = bpy.context.preferences.addons[&quot;cycles&quot;].preferences                  # usa la tarjeta gráfica si la hay
+for tipo in (&quot;OPTIX&quot;, &quot;CUDA&quot;, &quot;HIP&quot;, &quot;METAL&quot;, &quot;ONEAPI&quot;):
+    try: prefs.compute_device_type = tipo; prefs.get_devices()
+    except Exception: continue
+    if any(d.type == tipo for d in prefs.devices):
+        for d in prefs.devices: d.use = d.type == tipo
+        escena.cycles.device = &quot;GPU&quot;; break
+import os
+escena.render.image_settings.media_type = &quot;VIDEO&quot;; escena.render.ffmpeg.format = &quot;MPEG4&quot;; escena.render.ffmpeg.codec = &quot;H264&quot;
+escena.render.filepath = os.path.join(os.path.expanduser(&quot;~&quot;), &quot;mi_kraken.mp4&quot;)
+escena.frame_set(1)</pre><button type="button" class="b2 copiar">Copiar</button></div></div></details></div><figure><button type="button" class="amp" aria-label="Ampliar imagen: Bloque 12: un momento del vídeo"><img src="../../img/pasos/kraken_12.webp" alt="Bloque 12: un momento del vídeo" width="540" height="960" loading="lazy"></button><figcaption>Bloque 12: un momento del vídeo</figcaption></figure><p class="ok"><b>Va bien si</b> pulsas la barra espaciadora sobre la vista 3D y el mar se mueve.</p><details class="ay"><summary>No me sale</summary><div><h3>Sale un error en media_type</h3><p>Tu Blender es anterior al 5. Instala la versión nueva.</p><h3>En la vista va a saltos</h3><p>Es normal: se calcula cada imagen. En el vídeo final irá bien.</p></div></details><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">Hecho, siguiente</button></div></section><section class="paso" id="paso16" tabindex="-1"><p class="num">Paso 16 de 16</p><h2>Saca una foto y el vídeo</h2><p>Para ir rápido la primera vez, en las propiedades de salida baja <b>Resolution %</b> de 100 a 50.</p><ol><li>Primero la foto: menú <b>Render</b>, <b>Render Image</b>. En la ventana nueva, <b>Image</b>, <b>Save As</b>.</li><li>Si te gusta, menú <b>Render</b>, <b>Render Animation</b>. Son 150 imágenes.</li><li>El vídeo se guarda en tu carpeta de usuario con el nombre <b>mi_kraken.mp4</b>.</li><li>Guarda también el proyecto con <b>Ctrl + S</b>.</li></ol><p class="ok"><b>Va bien si</b> abres mi_kraken.mp4 y ves la tormenta.</p><details class="ay"><summary>No me sale</summary><div><h3>Tarda muchísimo</h3><p>Con Resolution % a 50 hay cuatro veces menos puntos que calcular. También puedes bajar escena.cycles.samples de 48 a 16.</p><h3>Usa el procesador y no la gráfica</h3><p>Menú Edit, Preferences, System, Cycles Render Devices: elige tu tipo de tarjeta y marca la casilla.</p></div></details><div class="nav"><button type="button" class="atras">Atrás</button><button type="button" class="b1 sig">¡Hecho! Terminar</button></div></section></div>
+<section class="fin" id="fin" tabindex="-1"><h2>¡Lo has conseguido!</h2><p>Has hecho tu propia tormenta. Ahora cambia el barco por lo que quieras, con las mismas diez técnicas. Mándame el resultado por Instagram.</p>
+<div class="follow"><img src="../../perfil.jpg" alt="" width="84" height="84"><div><h3>¿Te ha servido?</h3><p>Sígueme en Instagram: enseño a usar la IA gratis en los aparatos que ya tienes.</p></div><a class="b1" href="https://www.instagram.com/ia.enlocal/" target="_blank" rel="noopener">Seguir a @ia.enlocal</a></div>
+<div class="enl"><button type="button" class="b2 compartir">Enviar a un amigo</button><button type="button" class="b2 otravez">Repetir la guía</button></div>
+<h3 class="mas">Sigue con otra</h3><div class="otras"><a class="otra" href="../cerebro/"><img src="../../img/guias/cerebro.webp?v=2" alt="" width="540" height="810" loading="lazy"><span>Tu primera IA local</span></a><a class="otra" href="../macbook/"><img src="../../img/guias/macbook.webp?v=2" alt="" width="540" height="810" loading="lazy"><span>Una IA en tu MacBook viejo</span></a><a class="otra" href="../codigo/"><img src="../../img/guias/codigo.webp?v=2" alt="" width="540" height="810" loading="lazy"><span>Programar con una IA local</span></a></div></section>
+<aside class="tira"><p>¿Te has atascado? Sígueme y escríbeme por Instagram en qué paso estás.</p><a class="b2" href="https://www.instagram.com/ia.enlocal/" target="_blank" rel="noopener">Seguir y preguntar</a></aside>
+</main>
+<dialog id="lupa"><button type="button" class="b1 tanca">Cerrar</button><div><img alt=""></div></dialog>
+<footer><p>Las imágenes son el resultado de cada bloque de código en Blender 5.3, probado el 28/12/2026; los recuadros con filas son dibujos. Los menús pueden cambiar. Más información en la <a href="https://docs.blender.org/manual/en/latest/" target="_blank" rel="noopener">guía oficial</a>, consultada el 28/12/2026. Descarga siempre desde los enlaces oficiales. ia.enlocal no tiene relación con estas marcas.</p><a href="https://fa-cod3.github.io/privacitat-ia-enlocal/">Política de privacidad</a></footer>
+<p id="voz" class="vh" role="status"></p>
+<script>{const D=document,$=s=>D.querySelector(s),P=[...D.querySelectorAll('.paso')],N=P.length,K='guia-'+D.body.dataset.id,di=t=>{$('#voz').textContent=t};
+// 0 = portada, 1..N = pasos, N+1 = final. Sin JavaScript se ven todos los pasos seguidos.
+let v=0;try{v=Math.min(N,+localStorage.getItem(K)||0)}catch{}
+const pon=(x,foco)=>{v=x;try{localStorage.setItem(K,x>N?0:x)}catch{}
+$('#inicio').hidden=x>0;P.forEach((p,i)=>p.hidden=i+1!==x);$('#fin').hidden=x<=N;$('.tira').hidden=x===0||x>N;$('.prog i').style.width=Math.min(100,x/(N+1)*100+(x>N?100:0))+'%';
+if(foco){scrollTo(0,0);(x>N?$('#fin'):x?P[x-1]:$('.empezar')).focus({preventScroll:true})}};
+$('.empezar').onclick=()=>pon(1,1);$('.otravez').onclick=()=>pon(0,1);
+P.forEach((p,i)=>{p.querySelector('.sig').onclick=()=>pon(i+2,1);const a=p.querySelector('.atras');if(a)a.onclick=()=>pon(i,1);const t=p.querySelector('.salta');if(t)t.onclick=()=>pon(i+1+ +t.dataset.n,1)});
+const L=$('#lupa');D.querySelectorAll('.amp').forEach(b=>b.onclick=()=>{const q=L.querySelector('img'),o=b.firstChild;q.src=o.src;q.alt=o.alt;L.showModal()});$('.tanca').onclick=()=>L.close();
+D.querySelectorAll('.copiar').forEach(b=>b.onclick=async()=>{const e=b.previousElementSibling;try{await navigator.clipboard.writeText(e.textContent);b.textContent='Copiado';di('Copiado')}catch{const r=D.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: cópialo'}setTimeout(()=>b.textContent='Copiar',2500)});
+$('.compartir').onclick=async e=>{const u=location.href.split('#')[0],b=e.currentTarget;try{if(navigator.share)await navigator.share({title:D.title,url:u});else{await navigator.clipboard.writeText(u);b.textContent='Enlace copiado';di('Enlace copiado')}}catch{}};
+pon(v)}
+</script></body></html>
