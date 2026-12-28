@@ -31,6 +31,7 @@
 {"grup": "d", "nom": "phonebox_rel", "url": "https://github.com/ersinkoc/phonebox/releases/latest", "m": ["win-x64-setup.exe", ".apk"], "js": "scrollTo(0,99999);await d(2500)", "w": 640, "h": 460},
 {"grup": "d", "nom": "homedroid_rel", "url": "https://github.com/sudiptacmd/homedroid/releases/latest", "m": ["arm64-v8a.apk", "universal.apk"], "js": "scrollTo(0,99999);await d(2500)", "w": 640, "h": 460},
 {"grup": "d", "nom": "kiosk", "url": "https://kiosksatellite.com/download/", "m": "Universal", "w": 600, "h": 440},
+{"grup": "d", "nom": "ha_claude", "url": "https://www.home-assistant.io/integrations/anthropic/", "a": "Prerequisites", "w": 600, "h": 460},
 {"grup": "d", "nom": "echo_modelos", "url": "https://github.com/Gamer92000/echo-dot-assist/blob/main/devices/MODELS.md", "a": "css:article table", "w": 640, "h": 460},
 {"grup": "d", "nom": "homedroid_app", "url": "https://github.com/sudiptacmd/homedroid", "a": "The phone app and dashboard", "w": 680, "h": 520},
 {"grup": "d", "nom": "phonebox_app", "url": "https://github.com/ersinkoc/phonebox", "a": "Example layouts with demo data.", "w": 680, "h": 470, "puja": -430},
