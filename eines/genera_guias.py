@@ -1,6 +1,6 @@
 # Genera una pàgina per guia a guias/<id>/index.html. Ús: python eines/genera_guias.py
 # Afegir una guia = afegir-la a eines/guias_datos.py i a l'array G de guias/index.html, i tornar a generar.
-import html, pathlib, re, sys
+import html, json, pathlib, re, sys
 from PIL import Image
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from guias_datos import GUIAS
@@ -39,11 +39,13 @@ def paso(i, n, p):
 def tarjeta(g):
     return f'<a class="otra" href="../{g["id"]}/"><img src="../../img/guias/{g["id"]}.webp?v=2" alt="" width="540" height="810" loading="lazy"><span>{E(g["t"])}</span></a>'
 
+VIDEOS = json.loads((pathlib.Path(__file__).parent / "videos_yt.json").read_text(encoding="utf-8"))  # guia → vídeo llarg; s'hi afegeix amb respostes-auto/eines/posa_video.py
 for k, g in enumerate(GUIAS):
     n = len(g["pasos"])
     otras = ([o for o in GUIAS[k + 1:] + GUIAS[:k] if o["ap"] == g["ap"]] + [o for o in GUIAS if o["ap"] != g["ap"]])[:3]
     url = f'https://ia-enlocal.github.io/guias/{g["id"]}/'
     reel = f'<a class="b2" href="https://www.instagram.com/reel/{g["reel"]}/" target="_blank" rel="noopener">Ver el reel <span aria-hidden="true">↗</span></a>' if g.get("reel") else ""
+    yt = f'<a class="b2" href="https://youtu.be/{VIDEOS[g["id"]]}" target="_blank" rel="noopener">Ver el vídeo completo <span aria-hidden="true">↗</span></a>' if g["id"] in VIDEOS else ""  # 02/01/2027: els llargs tornen
     aviso = f'<p class="aviso"><strong>Antes de empezar:</strong> {E(g["ojo"])}</p>' if g.get("ojo") else ""
     pag = f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,11 +62,11 @@ for k, g in enumerate(GUIAS):
 <section class="ini" id="inicio"><img class="por" src="../../img/guias/{g["id"]}.webp?v=2" alt="" width="540" height="810">
 <div><h1>{E(g["t"])}</h1><p class="d">{E(g["d"])}</p><p class="nivel n{g["n"]}">{NIVEL[g["n"]]} · {n} pasos · {E(g.get("precio", "Gratis"))}</p>
 <h2 class="nec">Qué necesitas</h2><ul class="req">{"".join(f"<li>{E(r)}</li>" for r in g["req"])}</ul>{aviso}
-<button type="button" class="b1 empezar">Empezar</button></div></section>
+<button type="button" class="b1 empezar">Empezar</button>{yt and f'<div class="enl vid">{yt}</div>'}</div></section>
 <div id="pasos">{"".join(paso(i + 1, n, p) for i, p in enumerate(g["pasos"]))}</div>
 <section class="fin" id="fin" tabindex="-1"><h2>¡Lo has conseguido!</h2><p>{E(g["fin"])}</p>
 <div class="follow"><img src="../../perfil.jpg" alt="" width="84" height="84"><div><h3>¿Te ha servido?</h3><p>Sígueme en Instagram: enseño a usar la IA gratis en los aparatos que ya tienes.</p></div><a class="b1" href="{IG}" target="_blank" rel="noopener">Seguir a @ia.enlocal</a></div>
-<div class="enl"><button type="button" class="b2 compartir">Enviar a un amigo</button>{reel}<button type="button" class="b2 otravez">Repetir la guía</button></div>
+<div class="enl"><button type="button" class="b2 compartir">Enviar a un amigo</button>{yt}{reel}<button type="button" class="b2 otravez">Repetir la guía</button></div>
 <h3 class="mas">Sigue con otra</h3><div class="otras">{"".join(map(tarjeta, otras))}</div></section>
 <aside class="tira"><p>¿Te has atascado? Sígueme y escríbeme por Instagram en qué paso estás.</p><a class="b2" href="{IG}" target="_blank" rel="noopener">Seguir y preguntar</a></aside>
 </main>
